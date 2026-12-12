@@ -1,0 +1,405 @@
+{
+ "since": 2021,
+ "version": "v3.1.2",
+ "repos": [
+  {
+   "owner": "ry-ops",
+   "name": "proxmox-mcp-server",
+   "full": "ry-ops/proxmox-mcp-server",
+   "url": "https://github.com/ry-ops/proxmox-mcp-server",
+   "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
+   "stars": 154,
+   "forks": 23,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "unifi-mcp-server",
+   "full": "ry-ops/unifi-mcp-server",
+   "url": "https://github.com/ry-ops/unifi-mcp-server",
+   "desc": "MCP server for the full UniFi Network API, cloud-only through unifi.ui.com",
+   "stars": 16,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "k3s-mcp-server",
+   "full": "ry-ops/k3s-mcp-server",
+   "url": "https://github.com/ry-ops/k3s-mcp-server",
+   "desc": "MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC",
+   "stars": 5,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "starlink-enterprise-mcp-server",
+   "full": "ry-ops/starlink-enterprise-mcp-server",
+   "url": "https://github.com/ry-ops/starlink-enterprise-mcp-server",
+   "desc": "MCP server for managing Starlink terminal fleet through the Starlink Enterprise API",
+   "stars": 3,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "cloudflare-mcp-server",
+   "full": "ry-ops/cloudflare-mcp-server",
+   "url": "https://github.com/ry-ops/cloudflare-mcp-server",
+   "desc": "Cloudflare MCP Server",
+   "stars": 2,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "aiana",
+   "full": "ry-ops/aiana",
+   "url": "https://github.com/ry-ops/aiana",
+   "desc": "AI conversation attendant for Claude Code - monitors and records conversations in real-time via Claude Code API",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "eagle-scout",
+   "full": "ry-ops/eagle-scout",
+   "url": "https://github.com/ry-ops/eagle-scout",
+   "desc": "MCP server for Docker Scout - container security scanning",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "cardputer-adv-mirror",
+   "full": "m5stack-lab/cardputer-adv-mirror",
+   "url": "https://github.com/m5stack-lab/cardputer-adv-mirror",
+   "desc": "Mirror an M5Stack Cardputer ADV display in a web browser over WiFi (ESP32-S3, GRAM readback via SPI, WebSocket streaming)",
+   "stars": 3,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "sferic-sticks3",
+   "full": "m5stack-lab/sferic-sticks3",
+   "url": "https://github.com/m5stack-lab/sferic-sticks3",
+   "desc": "MIT-licensed ESP32-S3 hardware/radio multitool firmware for the M5Stack StickS3 — a lightning-detection network of RF sensor stations",
+   "stars": 3,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "tab5-mirror",
+   "full": "m5stack-lab/tab5-mirror",
+   "url": "https://github.com/m5stack-lab/tab5-mirror",
+   "desc": "Browser display mirror + remote control for the M5Stack Tab5, forked from cardputer-adv-mirror",
+   "stars": 3,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "cardputer-adv",
+   "full": "m5stack-lab/cardputer-adv",
+   "url": "https://github.com/m5stack-lab/cardputer-adv",
+   "desc": "Cardputer ADV firmware catalog: prebuilt third-party firmware binaries (Bruce, Marauder, Nemo, Meshtastic, etc.) + ADRs",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "doomagotchi",
+   "full": "m5stack-lab/doomagotchi",
+   "url": "https://github.com/m5stack-lab/doomagotchi",
+   "desc": "Self-playing DOOM on an M5Stack Tab5 that turns live 2.4 GHz RF into demons",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "Liner",
+   "full": "m5stack-lab/Liner",
+   "url": "https://github.com/m5stack-lab/Liner",
+   "desc": "Now-playing display for Volumio on the M5Stack PaperColor e-paper board",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "stick-s3",
+   "full": "m5stack-lab/stick-s3",
+   "url": "https://github.com/m5stack-lab/stick-s3",
+   "desc": "StickMirror — M5StickC S3 wireless screen-mirror firmware (PlatformIO)",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "cardputer-adv-dev",
+   "full": "m5stack-lab/cardputer-adv-dev",
+   "url": "https://github.com/m5stack-lab/cardputer-adv-dev",
+   "desc": "Cardputer ADV dev workspace — device tooling, hello-world firmware, hardware/firmware notes",
+   "stars": 0,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "sferic-collector",
+   "full": "m5stack-lab/sferic-collector",
+   "url": "https://github.com/m5stack-lab/sferic-collector",
+   "desc": "sferic fleet collector — companion MCP server + strike/flash store (ADR-0003)",
+   "stars": 0,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "m5stack-lab",
+   "name": "sferic-tab5",
+   "full": "m5stack-lab/sferic-tab5",
+   "url": "https://github.com/m5stack-lab/sferic-tab5",
+   "desc": "",
+   "stars": 0,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "fortigate-mcp-server",
+   "full": "ry-ops/fortigate-mcp-server",
+   "url": "https://github.com/ry-ops/fortigate-mcp-server",
+   "desc": "MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code.",
+   "stars": 6,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "mr-robot",
+   "full": "ry-ops/mr-robot",
+   "url": "https://github.com/ry-ops/mr-robot",
+   "desc": "An ADR-driven security framework for Kali — a HackTheBox co-pilot orchestrating Hat-persona Claude agents across a shared arcade and a cross-engagement memory layer.",
+   "stars": 3,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "afm-studio",
+   "full": "ry-ops/afm-studio",
+   "url": "https://github.com/ry-ops/afm-studio",
+   "desc": "Apple's on-device foundation model as a Mac app, a CLI, an MCP server for Claude, and a local OpenAI-compatible API. Pure Swift.",
+   "stars": 2,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "commit-relay",
+   "full": "ry-ops/commit-relay",
+   "url": "https://github.com/ry-ops/commit-relay",
+   "desc": "Autonomous multi-agent AI platform for GitHub repository lifecycle management. MoE routing, self-healing workers, LLM mesh gateway, RAG-enhanced context, enterprise governance. [Archived]",
+   "stars": 2,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "eagle-scout-extension",
+   "full": "ry-ops/eagle-scout-extension",
+   "url": "https://github.com/ry-ops/eagle-scout-extension",
+   "desc": "Docker Desktop extension for Docker Scout security scanning",
+   "stars": 2,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "unifi-cloudflare-ddns",
+   "full": "ry-ops/unifi-cloudflare-ddns",
+   "url": "https://github.com/ry-ops/unifi-cloudflare-ddns",
+   "desc": "Cloudflare Worker enabling UniFi devices to dynamically update DNS A/AAAA records",
+   "stars": 2,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "cairn",
+   "full": "ry-ops/cairn",
+   "url": "https://github.com/ry-ops/cairn",
+   "desc": "Cairn: a markdown notebook app for the Mac, styled like a pocket memo book. Plain .md files you own, GitHub sync, animated covers.",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "cf-deploy",
+   "full": "ry-ops/cf-deploy",
+   "url": "https://github.com/ry-ops/cf-deploy",
+   "desc": "Shared GitHub Actions workflows for deploying Cloudflare Pages sites and Workers",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "DriveIQ",
+   "full": "ry-ops/DriveIQ",
+   "url": "https://github.com/ry-ops/DriveIQ",
+   "desc": "Intelligent vehicle management app — maintenance tracking, service reminders, CARFAX integration, and AI-powered manual consultation for any vehicle.",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "playbooks",
+   "full": "ry-ops/playbooks",
+   "url": "https://github.com/ry-ops/playbooks",
+   "desc": "Mr. Robot unlock playbooks — declarative YAML task/finding rules",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "rawk-on",
+   "full": "ry-ops/rawk-on",
+   "url": "https://github.com/ry-ops/rawk-on",
+   "desc": "Add songs from The Current's on-air playlist to a daily TIDAL or Spotify playlist — a Chrome (MV3) extension.",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "receipts",
+   "full": "ry-ops/receipts",
+   "url": "https://github.com/ry-ops/receipts",
+   "desc": "Archived: moved into the ry-ops.dev blog. See ry-ops.dev/category/receipts",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "secops-mcp",
+   "full": "ry-ops/secops-mcp",
+   "url": "https://github.com/ry-ops/secops-mcp",
+   "desc": "MCP server: Wazuh/Sandfly/Checkmk alerts -> reviewable Ansible remediation",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "sentinel-forge",
+   "full": "ry-ops/sentinel-forge",
+   "url": "https://github.com/ry-ops/sentinel-forge",
+   "desc": "Red vs Blue Team Security Testing Lab - Automated security exercises with multi-perspective threat detection (Red/Blue/Purple/Black Hat)",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "spudger",
+   "full": "ry-ops/spudger",
+   "url": "https://github.com/ry-ops/spudger",
+   "desc": "Pry open your own Samsung Tizen TV — sideload your own apps via Samsung's sanctioned developer tools. No piracy, no DRM circumvention.",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "stackforge",
+   "full": "ry-ops/stackforge",
+   "url": "https://github.com/ry-ops/stackforge",
+   "desc": "A guided homelab infrastructure bootstrapper. k3s on bare-metal, k3d on Docker Desktop. One script, choose your adventure.",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  }
+ ],
+ "posts": [
+  [
+   "Cairn: A Pocket Notebook for Your Mac, Now Open Source",
+   "https://ry-ops.dev/posts/2026-11-17-cairn-a-pocket-notebook-for-your-mac-now-open-source/",
+   "Nov 17, 2026"
+  ],
+  [
+   "Receipts: How Cairn Was Built, and What Backs the Post",
+   "https://ry-ops.dev/posts/2026-11-17-receipts-cairn-behind-the-scenes/",
+   "Nov 17, 2026"
+  ],
+  [
+   "DriveIQ 2.0: Your Own Vehicle Assistant, One Button Away",
+   "https://ry-ops.dev/posts/2026-11-14-driveiq-2-0-your-own-vehicle-assistant-one-button-away/",
+   "Nov 14, 2026"
+  ],
+  [
+   "Moving DriveIQ's Search from Qdrant to Cloudflare Vectorize",
+   "https://ry-ops.dev/posts/2026-11-14-moving-driveiq-search-from-qdrant-to-cloudflare-vectorize/",
+   "Nov 14, 2026"
+  ],
+  [
+   "Receipts: DriveIQ's Move to Vectorize, Behind the Scenes",
+   "https://ry-ops.dev/posts/2026-11-14-receipts-driveiq-vectorize-behind-the-scenes/",
+   "Nov 14, 2026"
+  ]
+ ],
+ "updated": "Dec 12, 2026",
+ "langs_seed": {
+  "Python": 14,
+  "C": 7,
+  "TypeScript": 5,
+  "HTML": 3,
+  "Shell": 1,
+  "Other": 3
+ }
+}

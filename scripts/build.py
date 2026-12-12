@@ -1,75 +1,52 @@
 #!/usr/bin/env python3
-"""Refresh the generated parts of the profile README.
+"""Build the profile: every picture in assets/light and assets/dark, and README.md.
 
-- assets/stats.svg      stat tiles + language bar, from public GitHub data
-- assets/mcp-fleet.svg  the animated `claude mcp list` terminal
-- README.md             the BLOG and INVENTORY sections between their markers
+Live numbers (repos, stars, forks, languages, the latest proxmox-mcp-server release, blog posts)
+come from the GitHub API and the ry-ops.dev feed, and are kept in data/profile.json so that
+`python scripts/build.py --offline` can rebuild everything without the network.
 
-Standard library only. Set GITHUB_TOKEN for a higher API rate limit.
-Run: python scripts/build.py
+Needs fonttools and brotli (see scripts/requirements.txt). Set GITHUB_TOKEN for a higher rate limit.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import art  # noqa: E402
+from brand import document, picture  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "profile.json"
 USER = "ry-ops"
 ORGS = ["m5stack-lab", "fabric-forge"]
 SKIP = {"ry-ops/ry-ops"}
+FLAGSHIP = "ry-ops/proxmox-mcp-server"
 FEED = "https://ry-ops.dev/rss.xml"
 UA = "Mozilla/5.0 (compatible; ry-ops-profile-refresh; +https://github.com/ry-ops/ry-ops)"
 
-# The MCP servers shown in the terminal (repo, label, blurb).
-MCP_SERVERS = [
-    ("proxmox-mcp-server", "proxmox", "Proxmox VE · 338 tools · VMs, LXC, Ceph, SDN"),
-    ("unifi-mcp-server", "unifi", "UniFi · devices, clients, firewall, WLANs"),
-    ("k3s-mcp-server", "k3s", "K3s · kubectl operations for Claude"),
-    ("cloudflare-mcp-server", "cloudflare", "Cloudflare · DNS, Workers, zones"),
-    ("starlink-enterprise-mcp-server", "starlink", "Starlink Enterprise · terminal fleet"),
-    ("eagle-scout", "eagle-scout", "Docker Scout · CVE + SBOM scanning"),
-    ("aiana", "aiana", "Claude Code · conversation memory"),
-    ("git-steer", "git-steer", "GitHub · autonomous repo management"),
-]
-
-# Fallback descriptions for public repos that have none on GitHub.
-DESCRIPTIONS = {
+DESCRIPTIONS = {  # for public repos with no description on GitHub
     "doomagotchi": "Self-playing DOOM on an M5Stack Tab5 that turns live 2.4 GHz RF into demons",
 }
-
-SECTIONS = [  # (title, predicate)
-    ("🔌 MCP servers", lambda r: r["name"] in {s[0] for s in MCP_SERVERS} and r["owner"] == USER),
-    ("🔬 Hardware · m5stack-lab", lambda r: r["owner"] == "m5stack-lab"),
-    ("🧪 Tools & experiments", lambda r: r["owner"] == USER),
-    ("☁️ Cloud · fabric-forge", lambda r: r["owner"] == "fabric-forge"),
+MCP_REPOS = {"proxmox-mcp-server", "unifi-mcp-server", "k3s-mcp-server", "fortigate-mcp-server",
+             "starlink-enterprise-mcp-server", "cloudflare-mcp-server", "eagle-scout", "aiana", "secops-mcp"}
+SECTIONS = [
+    ("MCP servers", lambda r: r["owner"] == USER and r["name"] in MCP_REPOS),
+    ("Apps, tools and experiments", lambda r: r["owner"] == USER),
+    ("Hardware · m5stack-lab", lambda r: r["owner"] == "m5stack-lab"),
+    ("Cloud · fabric-forge", lambda r: r["owner"] == "fabric-forge"),
 ]
 
-# Language groups for the bar, in fixed categorical order (validated palette, dark steps).
-LANG_GROUPS = [
-    ("Python", {"Python"}, "#3987e5"),
-    ("TypeScript", {"TypeScript"}, "#d95926"),
-    ("C / C++", {"C", "C++"}, "#199e70"),
-    ("JavaScript", {"JavaScript"}, "#c98500"),
-    ("Shell", {"Shell"}, "#d55181"),
-    ("HTML", {"HTML", "Astro"}, "#008300"),
-]
-OTHER_COLOR = "#6e7681"
 
-SANS = '"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif'
-MONO = 'ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace'
-
-
-# --- data ------------------------------------------------------------------------
+# --- data ------------------------------------------------------------------------------------
 
 def api(path: str):
     req = urllib.request.Request(f"https://api.github.com{path}", headers={
@@ -93,17 +70,16 @@ def repos_of(owner: str, is_org: bool) -> list[dict]:
     return [{
         "owner": owner, "name": r["name"], "full": r["full_name"], "url": r["html_url"],
         "desc": r["description"] or DESCRIPTIONS.get(r["name"], ""), "stars": r["stargazers_count"],
-        "lang": r["language"], "topics": r.get("topics", []), "fork": r["fork"],
-        "archived": r["archived"], "pushed": r["pushed_at"],
+        "forks": r["forks_count"], "lang": r["language"], "fork": r["fork"],
     } for r in out if not r["private"] and r["full_name"] not in SKIP and r["name"] != ".github"]
 
 
-def blog_posts(n: int = 5) -> list[tuple[str, str, str]] | None:
+def blog_posts(n: int = 5) -> list[list[str]] | None:
     try:
         req = urllib.request.Request(FEED, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as resp:
             root = ET.fromstring(resp.read())
-    except Exception as exc:  # feed unreachable: keep the current list
+    except Exception as exc:  # feed unreachable: keep the last list
         print(f"blog feed skipped: {exc}", file=sys.stderr)
         return None
     posts = []
@@ -113,123 +89,97 @@ def blog_posts(n: int = 5) -> list[tuple[str, str, str]] | None:
             day = parsedate_to_datetime(date).strftime("%b %-d, %Y")
         except (TypeError, ValueError):
             day = ""
-        posts.append((title, link, day))
+        posts.append([title, link, day])
     return posts[:n]
 
 
-# --- svg -------------------------------------------------------------------------
-
-def stats_svg(repos: list[dict], since: int) -> str:
-    stars = sum(r["stars"] for r in repos)
-    years = datetime.now(timezone.utc).year - since
-    tiles = [(len(repos), "public repos"), (stars, "stars earned"),
-             (len(MCP_SERVERS), "MCP servers"), (f"{years} yrs", f"shipping since {since}")]
-    W, gap, x0 = 900, 16, 24
-    tw = (W - 2 * x0 - 3 * gap) / 4
-    out = []
-    for i, (num, label) in enumerate(tiles):
-        x = x0 + i * (tw + gap)
-        out.append(
-            f'<rect x="{x:.1f}" y="24" width="{tw:.1f}" height="96" rx="12" fill="#161b22" stroke="#30363d"/>'
-            f'<rect x="{x + 18:.1f}" y="40" width="28" height="4" rx="2" fill="#2dd4bf"/>'
-            f'<text x="{x + 18:.1f}" y="88" font-family=\'{SANS}\' font-size="36" font-weight="700" fill="#e6edf3" '
-            f'class="pop" style="animation-delay:{i * 0.15:.2f}s">{escape(str(num))}</text>'
-            f'<text x="{x + 18:.1f}" y="108" font-family=\'{SANS}\' font-size="13" fill="#8b949e">{escape(label)}</text>')
-
-    counts = Counter(r["lang"] for r in repos if r["lang"])
-    total = sum(counts.values())
-    segs = []
-    for name, langs, color in LANG_GROUPS:
-        n = sum(counts[l] for l in langs)
-        if n:
-            segs.append((name, n, color))
-    other = total - sum(n for _, n, _ in segs)
-    if other:
-        segs.append(("Other", other, OTHER_COLOR))
-    bx, bw, by, bh = x0, W - 2 * x0, 160, 12
-    x, bar, legend, lx = bx, [], [], bx
-    for name, n, color in segs:
-        w = bw * n / total
-        bar.append(f'<rect x="{x:.1f}" y="{by}" width="{max(w - 2, 1):.1f}" height="{bh}" fill="{color}"/>')
-        x += w
-        pct = round(100 * n / total)
-        legend.append(
-            f'<rect x="{lx}" y="{by + 26}" width="10" height="10" rx="2" fill="{color}"/>'
-            f'<text x="{lx + 16}" y="{by + 35}" font-family=\'{SANS}\' font-size="12.5" fill="#c9d1d9">{escape(name)} '
-            f'<tspan fill="#8b949e">{pct}%</tspan></text>')
-        lx += 30 + 8 * (len(name) + len(str(pct)) + 2)
-    H = by + 56
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
-  <title id="t">At a glance</title>
-  <desc id="d">{len(repos)} public repos, {stars} stars, {len(MCP_SERVERS)} MCP servers, shipping since {since}. Languages by repo: {", ".join(f"{n} {round(100 * c / total)}%" for n, c, _ in segs)}.</desc>
-  <defs><clipPath id="bar"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{bh / 2}"/></clipPath></defs>
-  <style>
-    .pop{{animation:pop .8s ease-out both}}
-    @keyframes pop{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
-    @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-  </style>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="#0d1117" stroke="#30363d"/>
-  {"".join(out)}
-  <text x="{bx}" y="{by - 10}" font-family='{MONO}' font-size="11.5" fill="#8b949e">LANGUAGES · by public repo</text>
-  <g clip-path="url(#bar)">{"".join(bar)}</g>
-  {"".join(legend)}
-</svg>
-"""
+def fetch(old: dict) -> dict:
+    user = api(f"/users/{USER}")
+    repos = repos_of(USER, False)
+    for org in ORGS:
+        repos += repos_of(org, True)
+    try:
+        version = api(f"/repos/{FLAGSHIP}/releases/latest")["tag_name"]
+    except Exception as exc:
+        print(f"release skipped: {exc}", file=sys.stderr)
+        version = old.get("version", "")
+    data = {"since": int(user["created_at"][:4]), "version": version, "repos": repos,
+            "posts": blog_posts() or old.get("posts", [])}
+    same = {k: old.get(k) for k in data} == data
+    # the date only moves when something else did, so quiet days make no commit
+    data["updated"] = old["updated"] if same and old.get("updated") else datetime.now(timezone.utc).strftime("%b %-d, %Y")
+    return data
 
 
-def fleet_svg() -> str:
-    cycle, end, W, y0, dy = 16.0, 14.4, 900, 76, 22
-    lines: list[tuple[float | None, str | None]] = [
-        (0.2, '<text x="32" y="{y}"><tspan fill="#3fb950">$</tspan> claude mcp list</text>'),
-        (1.2, '<text x="32" y="{y}" style="fill:#8b949e">Checking MCP server health…</text>'),
-        (None, None),
-    ]
-    t = 1.9
-    for _, label, blurb in MCP_SERVERS:
-        lines.append((t, f'<text x="32" y="{{y}}"><tspan fill="#e6edf3">{escape(label)}</tspan>'
-                         f'<tspan x="210" fill="#3fb950">✓ connected</tspan>'
-                         f'<tspan x="350" fill="#8b949e">{escape(blurb)}</tspan></text>'))
-        t += 0.32
-    lines += [(None, None),
-              (t + 0.4, f'<text x="32" y="{{y}}" style="fill:#2dd4bf">{len(MCP_SERVERS)} servers · all connected</text>'),
-              (t + 1.0, '<text x="32" y="{y}"><tspan fill="#3fb950">$</tspan> <tspan class="cur">▋</tspan></text>')]
-    H = y0 + dy * (len(lines) - 1) + 30
-    css, body = [], []
-    for i, (start, text) in enumerate(lines):
-        if start is None:
-            continue
-        a, b = start / cycle * 100, (start + 0.08) / cycle * 100
-        c, d = end / cycle * 100, (end + 0.5) / cycle * 100
-        css.append(f"@keyframes k{i}{{0%,{a:.2f}%{{opacity:0}}{b:.2f}%,{c:.2f}%{{opacity:1}}{d:.2f}%,100%{{opacity:0}}}}"
-                   f".l{i}{{animation:k{i} {cycle}s linear infinite}}")
-        body.append(text.replace("<text ", f'<text class="l{i}" ', 1).replace("{y}", str(y0 + dy * i)))
-    names = ", ".join(s[1] for s in MCP_SERVERS)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
-  <title id="t">claude mcp list</title>
-  <desc id="d">A terminal listing the {len(MCP_SERVERS)} MCP servers built by ry-ops: {names}.</desc>
-  <style>
-    text{{font-family:{MONO};font-size:14px;fill:#c9d1d9}}
-    .title{{font-size:12px;fill:#8b949e}}
-    .cur{{fill:#2dd4bf;animation:blink 1s steps(1) infinite}}
-    @keyframes blink{{50%{{opacity:0}}}}
-    {"".join(css)}
-    @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important}}}}
-  </style>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="#0d1117" stroke="#30363d"/>
-  <path d="M1 15A14 14 0 0 1 15 1H{W - 15}A14 14 0 0 1 {W - 1} 15V40H1Z" fill="#161b22"/>
-  <line x1="1" y1="40" x2="{W - 1}" y2="40" stroke="#30363d"/>
-  <circle cx="24" cy="21" r="6" fill="#ff5f57"/><circle cx="44" cy="21" r="6" fill="#febc2e"/><circle cx="64" cy="21" r="6" fill="#28c840"/>
-  <text x="{W // 2}" y="25" text-anchor="middle" class="title">ry-ops@homelab — zsh — claude mcp list</text>
-  {(chr(10) + "  ").join(body)}
-</svg>
-"""
+# --- what the README shows -------------------------------------------------------------------
+
+SECTION_HEADS = [("001", "The flagship"), ("002", "Why people pick these tools"), ("003", "Projects with their own site"),
+                 ("004", "The MCP fleet"), ("005", "At a glance"), ("006", "The hardware lab"),
+                 ("007", "Latest writing"), ("008", "Everything else")]
+BUTTONS = [  # name, words, icon, filled, link
+    ("b-site", "ry-ops.dev", "arrow", True, "https://ry-ops.dev"),
+    ("b-writing", "Writing", "", False, "https://ry-ops.dev/posts/"),
+    ("b-projects", "Projects", "", False, "https://ry-ops.dev/projects/"),
+    ("b-lab", "m5stack-lab", "", False, "https://github.com/m5stack-lab"),
+    ("b-support", "Support my work", "", False, "https://patreon.com/ry_ops"),
+]
+FLAG_BUTTONS = [
+    ("b-star", "Star it", "star", True, "https://github.com/ry-ops/proxmox-mcp-server"),
+    ("b-fork", "Fork it", "fork", False, "https://github.com/ry-ops/proxmox-mcp-server/fork"),
+    ("b-visit", "Visit the site", "arrow", False, "https://ry-ops.github.io/proxmox-mcp-server/"),
+    ("b-start", "Quick start", "arrow", False, "https://github.com/ry-ops/proxmox-mcp-server#-quick-start"),
+]
+LAB = [("cardputer-adv-mirror", "mirror a Cardputer ADV screen in any browser over WiFi"),
+       ("tab5-mirror", "the same for the Tab5, with remote control"),
+       ("Liner", "now-playing liner notes for Volumio on six-color e-paper ([its site](https://m5stack-lab.github.io/Liner/))"),
+       ("doomagotchi", "self-playing DOOM where live 2.4 GHz RF becomes demons"),
+       ("sferic-sticks3", "a lightning-detection network of StickS3 radio stations")]
 
 
-# --- readme ----------------------------------------------------------------------
+# --- pictures --------------------------------------------------------------------------------
+
+def find(data: dict, full: str) -> dict | None:
+    return next((r for r in data["repos"] if r["full"].lower() == full.lower()), None)
+
+
+def pieces(data: dict) -> list[art.Piece]:
+    flag = find(data, FLAGSHIP) or {"stars": 0, "forks": 0}
+    repos = data["repos"]
+    langs = Counter(r["lang"] for r in repos if r["lang"]) or Counter(data.get("langs_seed", {}))
+    year = datetime.now(timezone.utc).year
+    out = [art.hero(data["updated"]), art.hero_narrow(),
+           art.flagship(flag["stars"], flag["forks"], data["version"]),
+           art.flagship_narrow(flag["stars"], flag["forks"], data["version"]),
+           art.why(), art.why(2), art.fleet(), art.lab(), art.footer(data["updated"]),
+           art.glance(len(repos), sum(r["stars"] for r in repos), len(art.FLEET), len(art.SITES),
+                      data["since"], year, dict(langs))]
+    for i, s in enumerate(art.SITES, 1):
+        r = find(data, s.repo)
+        out.append(art.cover(s, i, r["stars"] if r else None))
+    out += [art.section(num, title) for num, title in SECTION_HEADS]
+    out += [art.button(n, w, i, f) for n, w, i, f, _ in BUTTONS + FLAG_BUTTONS]
+    return out
+
+
+def render(ps: list[art.Piece]) -> None:
+    for theme in ("light", "dark"):
+        folder = ROOT / "assets" / theme
+        folder.mkdir(parents=True, exist_ok=True)
+        keep = set()
+        for p in ps:
+            path = folder / f"{p.name}.svg"
+            path.write_text(document(p.w, p.h, p.title, p.desc, p.body, p.css, theme, p.defs))
+            keep.add(path.name)
+        for stale in folder.glob("*.svg"):
+            if stale.name not in keep:
+                stale.unlink()
+
+
+# --- readme ----------------------------------------------------------------------------------
 
 def row(r: dict) -> str:
     name = r["name"] if r["owner"] == USER else r["full"]
-    desc = r["desc"].replace("|", "\\|") + (" <sub>(fork)</sub>" if r["fork"] else "")
+    desc = (r["desc"] or "").replace("|", "\\|") + (" <sub>(fork)</sub>" if r["fork"] else "")
     return f'| [{name}]({r["url"]}) | {desc} | {r["stars"]} |'
 
 
@@ -239,44 +189,120 @@ def inventory_md(repos: list[dict]) -> str:
     for title, pred in SECTIONS:
         group = [r for r in left if pred(r)]
         left = [r for r in left if r not in group]
-        if not group:
-            continue
-        rows = "\n".join(row(r) for r in group)
-        parts.append(f"**{title}**\n\n| Repo | What it is | ★ |\n|---|---|--:|\n{rows}")
+        if group:
+            rows = "\n".join(row(r) for r in group)
+            parts.append(f"**{title}**\n\n| Repo | What it is | ★ |\n|---|---|--:|\n{rows}")
     return "\n\n".join(parts)
 
 
-def blog_md(posts: list[tuple[str, str, str]]) -> str:
-    return "\n".join(f"- [{t}]({l}) <sub>· {d}</sub>" for t, l, d in posts)
+def readme(data: dict, plist: list[art.Piece]) -> str:
+    ps = {p.name: p for p in plist}
+    flag = find(data, FLAGSHIP) or {"stars": 0, "forks": 0}
 
+    def pic(name: str, link: str | None = None, narrow: bool = False, width: str = "100%") -> str:
+        return picture(name, ps[name].title, width, narrow=narrow, link=link)
 
-def replace_section(text: str, name: str, body: str) -> str:
-    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
-    pattern = re.compile(re.escape(start) + ".*?" + re.escape(end), re.S)
-    if not pattern.search(text):
-        raise SystemExit(f"README is missing the {name} markers")
-    return pattern.sub(lambda _: f"{start}\n{body}\n{end}", text)
+    def buttons(rows) -> str:
+        return "\n".join(pic(n, link, width=f"{ps[n].w * .9:.0f}") for n, _, _, _, link in rows)
+
+    covers = [pic(f"site-{s.key}", s.url, width="32%") for s in art.SITES]
+    cover_rows = "\n".join(" ".join(covers[i:i + 3]) for i in range(0, len(covers), 3))
+    shield = "https://img.shields.io/github/{}/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514"
+    lab_md = "\n".join(f"- **[{n}](https://github.com/m5stack-lab/{n})**: {w}" for n, w in LAB)
+    blog_md = "\n".join(f"- [{t}]({l}) <sub>· {d}</sub>" for t, l, d in data["posts"])
+    return f"""<!-- Built by scripts/build.py. Change the script, not this file: the daily refresh rewrites it. -->
+
+{pic("hero", "https://ry-ops.dev", narrow=True)}
+
+<p align="center">
+{buttons(BUTTONS)}
+</p>
+
+Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let AI help run real infrastructure: **MCP servers** that give Claude careful hands on Proxmox, FortiGate, UniFi and Kubernetes, **Mac apps** that keep AI on your own machine, and **firmware** for the M5Stack gear on my desk. I test all of it in my homelab in Superior, Wisconsin, and most of it is free to use and fork.
+
+{pic("h-001")}
+
+{pic("flagship", "https://ry-ops.github.io/proxmox-mcp-server/", narrow=True)}
+
+<p align="center">
+{buttons(FLAG_BUTTONS)}
+</p>
+<p align="center">
+<a href="https://github.com/ry-ops/proxmox-mcp-server/stargazers"><img src="{shield.format("stars")}" alt="GitHub stars"></a>
+<a href="https://github.com/ry-ops/proxmox-mcp-server/forks"><img src="{shield.format("forks")}" alt="GitHub forks"></a>
+<a href="https://github.com/ry-ops/proxmox-mcp-server/releases/latest"><img src="{shield.format("v/release")}" alt="Latest release"></a>
+</p>
+
+My biggest project, and it grows every week: {flag["stars"]:,} stars and {flag["forks"]:,} forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
+
+{pic("h-002")}
+
+{pic("why", narrow=True)}
+
+{pic("h-003")}
+
+Each one has a page that explains it in plain words, with real examples and a quick start. Pick a cover to open it.
+
+<p align="center">
+{cover_rows}
+</p>
+
+{pic("h-004")}
+
+Each of these is an MCP server: plug it into Claude and the system behind it becomes something you can talk to.
+
+{pic("fleet")}
+
+{pic("h-005")}
+
+{pic("glance")}
+
+{pic("h-006")}
+
+ESP32 firmware for M5Stack devices lives in its own org, **[m5stack-lab](https://github.com/m5stack-lab)**.
+
+{pic("lab", "https://github.com/m5stack-lab")}
+
+{lab_md}
+
+{pic("h-007")}
+
+<!-- BLOG:START -->
+{blog_md}
+<!-- BLOG:END -->
+
+More at **[ry-ops.dev](https://ry-ops.dev)**.
+
+{pic("h-008")}
+
+<details>
+<summary><b>Every public repo, grouped</b> (refreshed daily)</summary>
+
+<!-- INVENTORY:START -->
+{inventory_md(data["repos"])}
+<!-- INVENTORY:END -->
+
+</details>
+
+{pic("footer", "https://ry-ops.dev")}
+"""
 
 
 def main() -> None:
-    user = api(f"/users/{USER}")
-    repos = repos_of(USER, False)
-    for org in ORGS:
-        repos += repos_of(org, True)
-    since = int(user["created_at"][:4])
-
-    (ROOT / "assets" / "stats.svg").write_text(stats_svg(repos, since))
-    (ROOT / "assets" / "mcp-fleet.svg").write_text(fleet_svg())
-
-    readme = ROOT / "README.md"
-    text = readme.read_text()
-    text = replace_section(text, "INVENTORY", inventory_md(repos))
-    posts = blog_posts()
-    if posts:
-        text = replace_section(text, "BLOG", blog_md(posts))
-    readme.write_text(text)
-    print(f"{len(repos)} public repos, {sum(r['stars'] for r in repos)} stars, "
-          f"{len(posts) if posts else 'no'} blog posts")
+    old = json.loads(DATA.read_text()) if DATA.exists() else {}
+    if "--offline" in sys.argv:
+        if not old:
+            raise SystemExit("no data/profile.json yet: run once online")
+        data = old
+    else:
+        data = fetch(old)
+        DATA.parent.mkdir(exist_ok=True)
+        DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    plist = pieces(data)
+    render(plist)
+    (ROOT / "README.md").write_text(readme(data, plist))
+    print(f"{len(data['repos'])} public repos, {sum(r['stars'] for r in data['repos'])} stars, "
+          f"{len(plist) * 2} pictures")
 
 
 if __name__ == "__main__":
