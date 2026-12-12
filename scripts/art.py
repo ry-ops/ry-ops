@@ -256,7 +256,7 @@ def _facts(x0: float, y0: float, w: float, facts: list[tuple[str, str]], tl: Tim
         else:
             px_num = px
         lines = wrap(what, "sans", 12.5, cw - 24)
-        o.append(f'<g class="{cls}">{star_ic}' + text(px_num, y + 44, num, "sans", size, 650, "f-ink tn", tracking=-0.03)
+        o.append(f'<g class="{cls}">{star_ic}' + text(px_num, y + 44, num, "sans", size, 650, "f-ink", tracking=-0.03)
                  + "".join(text(px, y + 64 + j * 15, ln, "sans", 12.5, 400, "f-stone") for j, ln in enumerate(lines)) + "</g>")
     return "".join(o)
 
@@ -311,9 +311,9 @@ def flagship(stars: int, forks: int, version: str) -> Piece:
     # lane 1: the call passes every checkpoint and web-02 comes up on pve2
     y = lanes[0]
     o.append(f'<path d="M282 {y}H{sx}M{sx + sw} {y}H632" class="s-clay2" stroke-width="2"/>')
-    o.append(f'<path class="{tl.cue(1.1, .5, "draw")} f-none s-accent" stroke-width="2.4" stroke-linecap="round" pathLength="1" d="M282 {y}H{sx}"/>')
-    o.append(f'<path class="{tl.cue(1.6, 1.4, "draw", ease="linear")} f-none s-accent" stroke-width="2.4" stroke-linecap="round" pathLength="1" d="M{sx} {y}H{sx + sw}"/>')
-    o.append(f'<path class="{tl.cue(3.0, .4, "draw")} f-none s-accent" stroke-width="2.4" stroke-linecap="round" pathLength="1" d="M{sx + sw} {y}H632"/>')
+    o.append(f'<path class="{tl.cue(1.1, .5, "draw")} f-none s-accent" stroke-width="2.4" pathLength="1" d="M282 {y}H{sx}"/>')
+    o.append(f'<path class="{tl.cue(1.6, 1.4, "draw", ease="linear")} f-none s-accent" stroke-width="2.4" pathLength="1" d="M{sx} {y}H{sx + sw}"/>')
+    o.append(f'<path class="{tl.cue(3.0, .4, "draw")} f-none s-accent" stroke-width="2.4" pathLength="1" d="M{sx + sw} {y}H632"/>')
     for i, (_, x) in enumerate(slabs):
         o.append(f'<circle class="{tl.cue(1.7 + i * .32, .25, "scale")} f-ok" cx="{x}" cy="{y}" r="5.5"/>')
     o.append(_pill(sx + sw / 2, y + 30, "clone_vm, start_vm", tl.cue(1.5, .4, "up", dy=4)))
@@ -321,7 +321,7 @@ def flagship(stars: int, forks: int, version: str) -> Piece:
     y2 = lanes[1]
     gx = slabs[1][1]
     o.append(f'<path d="M282 {y2}H{sx}" class="s-clay2" stroke-width="2"/>')
-    o.append(f'<path class="{tl.cue(6.0, .5, "draw")} f-none s-accent" stroke-width="2.4" stroke-linecap="round" pathLength="1" d="M282 {y2}H{gx - 10}"/>')
+    o.append(f'<path class="{tl.cue(6.0, .5, "draw")} f-none s-accent" stroke-width="2.4" pathLength="1" d="M282 {y2}H{gx - 10}"/>')
     o.append(f'<g class="{tl.cue(6.6, .3, "scale")}"><circle cx="{gx}" cy="{y2}" r="11" class="f-accent"/>'
              f'<path d="M{gx - 4} {y2 - 4}l8 8m0-8l-8 8" class="s-bg" stroke-width="2.2" stroke-linecap="round"/></g>')
     o.append(_pill(sx + sw / 2, y2 - 26, "stop_vm refused: 104 is protected", tl.cue(6.9, .4, "up", dy=4), "f-accent2", 10.5, "f-wash"))
@@ -388,7 +388,7 @@ def why() -> Piece:
         ("Safe by default", "Read-only modes, dry runs and guard rails before any change, so nothing happens by surprise.", "shield"),
         ("Tested on real gear", "I run each server against my own Proxmox cluster, FortiGate and UniFi console.", "rack"),
         ("Free to use and fork", "The MCP servers are MIT licensed. Use them at home or at work, change them, fork them.", "fork"),
-        ("Explained in plain words", "Every project has its own site, with real examples and a quick start.", "page"),
+        ("Explained plainly", "Every project has its own site, with real examples and a quick start.", "page"),
     ]
     cw, gap = 213, 16
     for i, (title, words, icon) in enumerate(items):
@@ -592,7 +592,7 @@ def cover(site: Site, n: int, stars: int | None) -> Piece:
 # --- 004 the MCP fleet --------------------------------------------------------------------------
 
 FLEET = [  # label, tools (as each project's own site counts them; blank when it doesn't say), what it reaches
-    ("proxmox", "463", "Proxmox VE and Datacenter Manager · read-only mode, dry runs"),
+    ("proxmox", "463", "Proxmox VE and Datacenter Manager · dry runs"),
     ("fortigate", "180", "FortiGate firewalls · audits, policies, NAT, VPN, logs"),
     ("unifi", "98", "UniFi Network, through api.ui.com"),
     ("k3s", "80", "K3s clusters, scoped by your kubeconfig's RBAC"),
@@ -627,9 +627,9 @@ def fleet() -> Piece:
              check(178, y - 11, 11, "", 2).replace('class=""', f'style="stroke:{green}"'),
              text(196, y, "connected", "mono", 14, 400, "", extra=st.format(green))]
         if tools:
-            g.append(text(380, y, tools, "mono", 14, 600, "", "end", extra='style="fill:var(--accent)"'))
-            g.append(text(386, y, "tools", "mono", 12, 400, "", extra=st.format(dim)))
-        g.append(text(446, y, what, "mono", 12.5, 400, "", extra=st.format(dim)))
+            g.append(text(346, y, tools, "mono", 14, 600, "", "end", extra='style="fill:var(--accent)"'))
+            g.append(text(352, y, "tools", "mono", 12, 400, "", extra=st.format(dim)))
+        g.append(text(412, y, what, "mono", 12.5, 400, "", extra=st.format(dim)))
         o.append(f'<g class="{tl.cue(t, .15, "fade")}">' + "".join(g) + "</g>")
         t += .28
     y = y0 + dy * (len(FLEET) + 2) + 10
@@ -647,7 +647,7 @@ LANG_GROUPS = [("Python", {"Python"}, "f-ink"), ("C / C++", {"C", "C++"}, "f-acc
 
 
 def glance(n_repos: int, stars: int, n_mcp: int, n_sites: int, since: int, year: int, langs: dict[str, int]) -> Piece:
-    W, H = 900, 250
+    W, H = 900, 226
     tl = Timeline(10)
     o = [frame(W, H, "f-panel", 18)]
     facts = [(f"{n_repos}", "public repos"), (f"★{stars:,}", "stars earned"), (f"{n_mcp}", "MCP servers"),
@@ -735,7 +735,7 @@ def lab() -> Piece:
 def footer(updated: str) -> Piece:
     W, H = 900, 200
     o = [f'<path d="M0 .5H{W}" class="s-rule"/>']
-    o.append(mark(0, 40, 64))
+    o.append(mark(4, 44, 56))
     o.append(text(78, 70, "ry-ops", "sans", 30, 700, tracking=-0.025))
     o.append(text(80, 98, "Hi, I'm Ryan, and ry-ops is the name I make things under.", "serif", 17, 400, "f-ink2"))
     o.append(text(80, 122, "I build tools that let AI help run real infrastructure, and I write about it.", "serif", 17, 400, "f-stone"))
