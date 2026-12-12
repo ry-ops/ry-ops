@@ -141,6 +141,7 @@ def _embed(kind: str, chars: str) -> str:
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "liga", "calt", "tnum", "lnum"]
     opts.name_IDs = []
+    opts.drop_tables += ["BASE", "STAT"]  # browsers reject Source Serif's subset BASE table
     opts.notdef_outline = True
     sub = subset.Subsetter(opts)
     sub.populate(text=chars + " ")

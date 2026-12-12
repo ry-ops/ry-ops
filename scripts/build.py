@@ -127,7 +127,7 @@ FLAG_BUTTONS = [
     ("b-star", "Star it", "star", True, "https://github.com/ry-ops/proxmox-mcp-server"),
     ("b-fork", "Fork it", "fork", False, "https://github.com/ry-ops/proxmox-mcp-server/fork"),
     ("b-visit", "Visit the site", "arrow", False, "https://ry-ops.github.io/proxmox-mcp-server/"),
-    ("b-start", "Quick start", "arrow", False, "https://github.com/ry-ops/proxmox-mcp-server#quick-start"),
+    ("b-start", "Quick start", "arrow", False, "https://github.com/ry-ops/proxmox-mcp-server#-quick-start"),
 ]
 LAB = [("cardputer-adv-mirror", "mirror a Cardputer ADV screen in any browser over WiFi"),
        ("tab5-mirror", "the same for the Tab5, with remote control"),

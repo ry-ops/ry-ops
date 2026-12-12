@@ -20,7 +20,7 @@ Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let
 <a href="https://github.com/ry-ops/proxmox-mcp-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/b-star.svg"><img src="assets/light/b-star.svg" width="95" alt="Star it"></picture></a>
 <a href="https://github.com/ry-ops/proxmox-mcp-server/fork"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/b-fork.svg"><img src="assets/light/b-fork.svg" width="97" alt="Fork it"></picture></a>
 <a href="https://ry-ops.github.io/proxmox-mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/b-visit.svg"><img src="assets/light/b-visit.svg" width="131" alt="Visit the site"></picture></a>
-<a href="https://github.com/ry-ops/proxmox-mcp-server#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/b-start.svg"><img src="assets/light/b-start.svg" width="123" alt="Quick start"></picture></a>
+<a href="https://github.com/ry-ops/proxmox-mcp-server#-quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/b-start.svg"><img src="assets/light/b-start.svg" width="123" alt="Quick start"></picture></a>
 </p>
 <p align="center">
 <a href="https://github.com/ry-ops/proxmox-mcp-server/stargazers"><img src="https://img.shields.io/github/stars/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514" alt="GitHub stars"></a>

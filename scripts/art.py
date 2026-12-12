@@ -316,7 +316,7 @@ def flagship(stars: int, forks: int, version: str) -> Piece:
     o.append(f'<path class="{tl.cue(3.0, .4, "draw")} f-none s-accent" stroke-width="2.4" stroke-linecap="round" pathLength="1" d="M{sx + sw} {y}H632"/>')
     for i, (_, x) in enumerate(slabs):
         o.append(f'<circle class="{tl.cue(1.7 + i * .32, .25, "scale")} f-ok" cx="{x}" cy="{y}" r="5.5"/>')
-    o.append(_pill(sx + sw / 2, y - 24, "clone_vm, start_vm", tl.cue(1.5, .4, "up", dy=4)))
+    o.append(_pill(sx + sw / 2, y + 30, "clone_vm, start_vm", tl.cue(1.5, .4, "up", dy=4)))
     # lane 2: stop_vm on a protected guest is refused at the guards
     y2 = lanes[1]
     gx = slabs[1][1]
