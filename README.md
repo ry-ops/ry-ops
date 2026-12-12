@@ -32,7 +32,7 @@ My biggest project, and it grows every week: 154 stars and 23 forks so far. It l
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-002.svg"><img src="assets/light/h-002.svg" width="100%" alt="002 Why people pick these tools"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/why.svg"><img src="assets/light/why.svg" width="100%" alt="Why ry-ops"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/dark/why-narrow.svg"><source media="(max-width: 640px)" srcset="assets/light/why-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dark/why.svg"><img src="assets/light/why.svg" width="100%" alt="Why ry-ops"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-003.svg"><img src="assets/light/h-003.svg" width="100%" alt="003 Projects with their own site"></picture>
 

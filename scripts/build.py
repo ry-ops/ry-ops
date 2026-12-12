@@ -150,7 +150,7 @@ def pieces(data: dict) -> list[art.Piece]:
     out = [art.hero(data["updated"]), art.hero_narrow(),
            art.flagship(flag["stars"], flag["forks"], data["version"]),
            art.flagship_narrow(flag["stars"], flag["forks"], data["version"]),
-           art.why(), art.fleet(), art.lab(), art.footer(data["updated"]),
+           art.why(), art.why(2), art.fleet(), art.lab(), art.footer(data["updated"]),
            art.glance(len(repos), sum(r["stars"] for r in repos), len(art.FLEET), len(art.SITES),
                       data["since"], year, dict(langs))]
     for i, s in enumerate(art.SITES, 1):
@@ -237,7 +237,7 @@ My biggest project, and it grows every week: {flag["stars"]:,} stars and {flag["
 
 {pic("h-002")}
 
-{pic("why")}
+{pic("why", narrow=True)}
 
 {pic("h-003")}
 

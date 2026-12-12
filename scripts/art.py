@@ -380,8 +380,10 @@ def flagship_narrow(stars: int, forks: int, version: str) -> Piece:
 
 # --- 002 why ry-ops ----------------------------------------------------------------------------
 
-def why() -> Piece:
-    W, H = 900, 250
+def why(cols: int = 4) -> Piece:
+    cw, gap, ch = 213, 16, 250
+    rows = -(-4 // cols)
+    W, H = cols * cw + (cols - 1) * gap - 1, rows * ch + (rows - 1) * gap
     tl = Timeline(12)
     o = []
     items = [
@@ -390,12 +392,12 @@ def why() -> Piece:
         ("Free to use and fork", "The MCP servers are MIT licensed. Use them at home or at work, change them, fork them.", "fork"),
         ("Explained plainly", "Every project has its own site, with real examples and a quick start.", "page"),
     ]
-    cw, gap = 213, 16
     for i, (title, words, icon) in enumerate(items):
-        x = i * (cw + gap) + .5
+        x = (i % cols) * (cw + gap) + .5
+        y0 = (i // cols) * (ch + gap)
         cls = tl.cue(.2 + i * .25, .6, "up", dy=10, stays=True)
-        g = [f'<rect x="{x}" y=".5" width="{cw - 1}" height="{H - 1}" rx="16" class="f-panel s-rule"/>']
-        ix, iy = x + 22, 26
+        g = [f'<rect x="{x}" y="{y0 + .5}" width="{cw - 1}" height="{ch - 1}" rx="16" class="f-panel s-rule"/>']
+        ix, iy = x + 22, y0 + 26
         g.append(f'<rect x="{ix}" y="{iy}" width="44" height="44" rx="12" class="f-wash"/>')
         if icon == "shield":
             g.append(f'<path d="M{ix + 22} {iy + 9}l12 4.5v8c0 7.5-5.2 12.5-12 15-6.8-2.5-12-7.5-12-15v-8z" class="f-none s-accent" stroke-width="1.8" stroke-linejoin="round"/>')
@@ -410,13 +412,14 @@ def why() -> Piece:
             g.append(f'<rect x="{ix + 13}" y="{iy + 9}" width="18" height="26" rx="2.5" class="f-none s-accent" stroke-width="1.7"/>')
             for k in range(3):
                 g.append(f'<path class="{tl.cue(1.2 + k * .2, .35, "wipe", origin="left center")}" d="M{ix + 17} {iy + 17 + k * 6}h{10 - k * 2}" style="stroke:var(--accent)" stroke-width="1.7" stroke-linecap="round"/>')
-        g.append(text(x + 22, 106, title, "sans", 18, 650, tracking=-0.015))
+        g.append(text(x + 22, y0 + 106, title, "sans", 18, 650, tracking=-0.015))
         for j, ln in enumerate(wrap(words, "sans", 13.5, cw - 44)):
-            g.append(text(x + 22, 134 + j * 20, ln, "sans", 13.5, 400, "f-stone"))
+            g.append(text(x + 22, y0 + 134 + j * 20, ln, "sans", 13.5, 400, "f-stone"))
         o.append(f'<g class="{cls}">' + "".join(g) + "</g>")
     desc = "Why people pick ry-ops tools. " + " ".join(f"{t}: {w}" for t, w, _ in items)
     css = tl.css() + ".led{animation:blink 1.6s steps(1) infinite}@keyframes blink{50%{opacity:.25}}"
-    return Piece("why", W, H, "Why ry-ops", desc, "".join(o), css)
+    name = "why" if cols == 4 else "why-narrow"
+    return Piece(name, W, H, "Why ry-ops", desc, "".join(o), css)
 
 
 # --- 003 project covers ------------------------------------------------------------------------
