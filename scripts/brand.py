@@ -247,7 +247,13 @@ class Timeline:
             frm, to = "stroke-dashoffset:1", "stroke-dashoffset:0"
         else:
             raise ValueError(kind)
-        end = f"{out1}{{{to}}}{out2},100%{{{frm}}}" if not stays else f"100%{{{to}}}"
+        if stays:  # plays once and keeps its final frame, so words never blink out on a loop
+            self.rules.append(
+                f"@keyframes {name}{{from{{{frm}}}to{{{to}}}}}"
+                f".{name}{{animation:{name} {dur:g}s {ease} {start:g}s both;transform-box:fill-box;transform-origin:{origin}"
+                + (";stroke-dasharray:1" if kind == "draw" else "") + "}")
+            return name
+        end = f"{out1}{{{to}}}{out2},100%{{{frm}}}"
         self.rules.append(
             f"@keyframes {name}{{0%,{a}{{{frm}}}{b},{end}}}"
             f".{name}{{animation:{name} {self.period:g}s {ease} infinite;transform-box:fill-box;transform-origin:{origin}"

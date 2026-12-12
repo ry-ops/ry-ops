@@ -143,20 +143,20 @@ def hero(updated: str) -> Piece:
     o.append(text(x - 120, 39, "WRITING · APPS · PROJECTS", "mono", 11.5, 400, "f-stone", "end", tracking=.08))
     o.append(f'<path d="M0 64.5H{W}" class="s-rule"/>')
     # words
-    o.append(f'<g class="{tl.cue(0, .5, "fade")}">' + label(36, 104, "No. 000 — an open workshop in Superior, Wisconsin") + "</g>")
+    o.append(f'<g class="{tl.cue(0, .5, "fade", stays=True)}">' + label(36, 104, "No. 000 — an open workshop in Superior, Wisconsin") + "</g>")
     heads = ["Writing and projects", "that put AI to work on", "real infrastructure."]
     for i, s in enumerate(heads):
-        o.append(f'<g class="{tl.cue(.15 + i * .18, .6, "up", dy=14)}">'
+        o.append(f'<g class="{tl.cue(.15 + i * .18, .6, "up", dy=14, stays=True)}">'
                  + text(34, 158 + i * 50, s, "sans", 44, 650, tracking=-0.03) + "</g>")
     # the two underlined words, as on ry-ops.dev
     w1 = measure("Writing", "sans", 44, 650, -0.03)
     a0 = measure("Writing and ", "sans", 44, 650, -0.03)
     w2 = measure("projects", "sans", 44, 650, -0.03)
-    o.append(f'<rect class="{tl.cue(.9, .5, "wipe", origin="left center")} f-accent" x="34" y="166" width="{w1:.0f}" height="3.5"/>')
-    o.append(f'<rect class="{tl.cue(1.1, .5, "wipe", origin="left center")} f-ink" x="{34 + a0:.0f}" y="166" width="{w2:.0f}" height="3.5"/>')
+    o.append(f'<rect class="{tl.cue(.9, .5, "wipe", origin="left center", stays=True)} f-accent" x="34" y="166" width="{w1:.0f}" height="3.5"/>')
+    o.append(f'<rect class="{tl.cue(1.1, .5, "wipe", origin="left center", stays=True)} f-ink" x="{34 + a0:.0f}" y="166" width="{w2:.0f}" height="3.5"/>')
     lede = wrap("AI will change how infrastructure gets built and run. ry-ops is my open workshop for doing that "
                 "work in public: the wins, the failures, and the code.", "serif", 18.5, 480)
-    c = tl.cue(1.0, .7, "up", dy=8)
+    c = tl.cue(1.0, .7, "up", dy=8, stays=True)
     o.append(f'<g class="{c}">' + "".join(text(36, 306 + i * 27, ln, "serif", 18.5, 400, "f-stone") for i, ln in enumerate(lede)) + "</g>")
     now, now_css = _now_line(tl, 36, 410, 13.5, 21, "nw")
     o.append(now)
@@ -186,14 +186,14 @@ def hero_narrow() -> Piece:
     o.append(label(24, 92, "No. 000 — an open workshop", size=10.5))
     heads = ["Writing and", "projects that put", "AI to work on real", "infrastructure."]
     for i, s in enumerate(heads):
-        o.append(f'<g class="{tl.cue(.15 + i * .15, .6, "up", dy=12)}">' + text(22, 136 + i * 40, s, "sans", 36, 650, tracking=-0.03) + "</g>")
+        o.append(f'<g class="{tl.cue(.15 + i * .15, .6, "up", dy=12, stays=True)}">' + text(22, 136 + i * 40, s, "sans", 36, 650, tracking=-0.03) + "</g>")
     w1 = measure("Writing", "sans", 36, 650, -0.03)
     w2 = measure("projects", "sans", 36, 650, -0.03)
-    o.append(f'<rect class="{tl.cue(.9, .5, "wipe", origin="left center")} f-accent" x="22" y="143" width="{w1:.0f}" height="3"/>')
-    o.append(f'<rect class="{tl.cue(1.1, .5, "wipe", origin="left center")} f-ink" x="22" y="183" width="{w2:.0f}" height="3"/>')
+    o.append(f'<rect class="{tl.cue(.9, .5, "wipe", origin="left center", stays=True)} f-accent" x="22" y="143" width="{w1:.0f}" height="3"/>')
+    o.append(f'<rect class="{tl.cue(1.1, .5, "wipe", origin="left center", stays=True)} f-ink" x="22" y="183" width="{w2:.0f}" height="3"/>')
     lede = wrap("AI will change how infrastructure gets built and run. ry-ops is my open workshop for doing that "
                 "work in public: the wins, the failures, and the code.", "serif", 16.5, 372)
-    o.append(f'<g class="{tl.cue(1.0, .7, "up")}">' + "".join(text(24, 316 + i * 24, ln, "serif", 16.5, 400, "f-stone") for i, ln in enumerate(lede)) + "</g>")
+    o.append(f'<g class="{tl.cue(1.0, .7, "up", stays=True)}">' + "".join(text(24, 316 + i * 24, ln, "serif", 16.5, 400, "f-stone") for i, ln in enumerate(lede)) + "</g>")
     sats = [(28, 452, "MCP servers", "f-accent"), (300, 470, "apps", "f-blue"),
             (36, 580, "firmware", "f-ok"), (290, 590, "writing", "f-sun")]
     o.append(_globe(tl, 210, 520, 64, sats))
@@ -247,7 +247,7 @@ def _facts(x0: float, y0: float, w: float, facts: list[tuple[str, str]], tl: Tim
         if c:
             o.append(f'<path d="M{x + .5:g} {y + 14:g}V{y + row_h - 12:g}" class="s-rule"/>')
         px = x + (0 if c == 0 else 16)
-        cls = tl.cue(.2 + i * .12, .5, "up", dy=8)
+        cls = tl.cue(.2 + i * .12, .5, "up", dy=8, stays=True)
         star_ic = ""
         if num.startswith("★"):
             num = num[1:].strip()
@@ -281,10 +281,10 @@ def flagship(stars: int, forks: int, version: str) -> Piece:
     o = [frame(W, H, "f-panel")]
     o.append(label(40, 50, "The flagship · MCP server for Proxmox VE"))
     o.append(text(W - 40, 50, f"{version} · MIT licence", "mono", 11.5, 500, "f-stone", "end", tracking=.06))
-    o.append(f'<g class="{tl.cue(0, .6, "up", dy=10)}">' + text(38, 104, "proxmox-mcp-server", "sans", 44, 650, tracking=-0.03) + "</g>")
+    o.append(f'<g class="{tl.cue(0, .6, "up", dy=10, stays=True)}">' + text(38, 104, "proxmox-mcp-server", "sans", 44, 650, tracking=-0.03) + "</g>")
     a = "Let Claude manage Proxmox VE, "
     aw = measure(a, "serif", 23)
-    o.append(f'<g class="{tl.cue(.3, .6, "up", dy=8)}">' + text(40, 142, a, "serif", 23, 400, "f-ink2")
+    o.append(f'<g class="{tl.cue(.3, .6, "up", dy=8, stays=True)}">' + text(40, 142, a, "serif", 23, 400, "f-ink2")
              + text(40 + aw, 142, "within limits you set.", "serif", 23, 500, "f-accent") + "</g>")
     facts = [("374", "Proxmox VE tools"), ("89", "Datacenter Manager tools"), ("160", "tools that only read"),
              ("1,800+", "unit tests run on every change"), (f"★{stars:,}", "stars on GitHub"), (f"{forks:,}", "forks, and counting")]
@@ -393,7 +393,7 @@ def why() -> Piece:
     cw, gap = 213, 16
     for i, (title, words, icon) in enumerate(items):
         x = i * (cw + gap) + .5
-        cls = tl.cue(.2 + i * .25, .6, "up", dy=10)
+        cls = tl.cue(.2 + i * .25, .6, "up", dy=10, stays=True)
         g = [f'<rect x="{x}" y=".5" width="{cw - 1}" height="{H - 1}" rx="16" class="f-panel s-rule"/>']
         ix, iy = x + 22, 26
         g.append(f'<rect x="{ix}" y="{iy}" width="44" height="44" rx="12" class="f-wash"/>')
