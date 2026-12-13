@@ -162,8 +162,8 @@
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 154,
-   "forks": 23,
+   "stars": 156,
+   "forks": 24,
    "lang": "Python",
    "fork": false
   },
@@ -219,7 +219,7 @@
    "desc": "Pry open your own Samsung Tizen TV — sideload your own apps via Samsung's sanctioned developer tools. No piracy, no DRM circumvention.",
    "stars": 1,
    "forks": 0,
-   "lang": "Python",
+   "lang": "HTML",
    "fork": false
   },
   {
@@ -273,7 +273,7 @@
    "url": "https://github.com/m5stack-lab/cardputer-adv-mirror",
    "desc": "Mirror an M5Stack Cardputer ADV display in a web browser over WiFi (ESP32-S3, GRAM readback via SPI, WebSocket streaming)",
    "stars": 3,
-   "forks": 2,
+   "forks": 3,
    "lang": "C",
    "fork": false
   },
@@ -404,5 +404,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 12, 2026"
+ "updated": "Dec 13, 2026"
 }
