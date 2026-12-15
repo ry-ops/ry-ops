@@ -162,8 +162,8 @@
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 156,
-   "forks": 24,
+   "stars": 157,
+   "forks": 25,
    "lang": "Python",
    "fork": false
   },
@@ -246,6 +246,17 @@
   },
   {
    "owner": "ry-ops",
+   "name": "twinports-dev-tracker",
+   "full": "ry-ops/twinports-dev-tracker",
+   "url": "https://github.com/ry-ops/twinports-dev-tracker",
+   "desc": "Development activity in Duluth, MN and Superior, WI from public meeting agendas",
+   "stars": 1,
+   "forks": 0,
+   "lang": "HTML",
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
    "name": "unifi-cloudflare-ddns",
    "full": "ry-ops/unifi-cloudflare-ddns",
    "url": "https://github.com/ry-ops/unifi-cloudflare-ddns",
@@ -263,6 +274,17 @@
    "desc": "MCP server for the full UniFi Network API, cloud-only through unifi.ui.com",
    "stars": 17,
    "forks": 4,
+   "lang": "Python",
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "ux-glass",
+   "full": "ry-ops/ux-glass",
+   "url": "https://github.com/ry-ops/ux-glass",
+   "desc": "Control your iPhone from your Linux PC: AirPlay mirror + Bluetooth HID input in one app",
+   "stars": 1,
+   "forks": 0,
    "lang": "Python",
    "fork": false
   },
@@ -404,5 +426,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 13, 2026"
+ "updated": "Dec 15, 2026"
 }
