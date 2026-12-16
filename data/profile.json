@@ -128,7 +128,7 @@
    "name": "m0n0",
    "full": "ry-ops/m0n0",
    "url": "https://github.com/ry-ops/m0n0",
-   "desc": "m0n0: a strictly monochrome, flat skin for Ubuntu Desktop and Server. Ink and paper, 1px lines, numbered everything.",
+   "desc": "Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines.",
    "stars": 1,
    "forks": 0,
    "lang": "Python",
@@ -162,7 +162,7 @@
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 157,
+   "stars": 164,
    "forks": 25,
    "lang": "Python",
    "fork": false
@@ -175,7 +175,7 @@
    "desc": "Add songs from The Current's on-air playlist to a daily TIDAL or Spotify playlist — a Chrome (MV3) extension.",
    "stars": 1,
    "forks": 0,
-   "lang": "TypeScript",
+   "lang": "Python",
    "fork": false
   },
   {
@@ -209,6 +209,17 @@
    "stars": 1,
    "forks": 0,
    "lang": "HCL",
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
+   "name": "sigil",
+   "full": "ry-ops/sigil",
+   "url": "https://github.com/ry-ops/sigil",
+   "desc": "A no-frills QR code generator that never keeps your link. Add your logo, pick a style, download PNG or SVG.",
+   "stars": 1,
+   "forks": 0,
+   "lang": "JavaScript",
    "fork": false
   },
   {
@@ -272,7 +283,7 @@
    "full": "ry-ops/unifi-mcp-server",
    "url": "https://github.com/ry-ops/unifi-mcp-server",
    "desc": "MCP server for the full UniFi Network API, cloud-only through unifi.ui.com",
-   "stars": 17,
+   "stars": 18,
    "forks": 4,
    "lang": "Python",
    "fork": false
@@ -426,5 +437,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 15, 2026"
+ "updated": "Dec 16, 2026"
 }
