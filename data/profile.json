@@ -41,7 +41,7 @@
    "full": "ry-ops/carrier-check",
    "url": "https://github.com/ry-ops/carrier-check",
    "desc": "A CSV of phone numbers in, the carrier for each one out, with your own Telnyx key.",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "lang": "JavaScript",
    "fork": false
@@ -448,5 +448,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 17, 2026"
+ "updated": "Dec 18, 2026"
 }

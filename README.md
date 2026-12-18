@@ -108,6 +108,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [commit-relay](https://github.com/ry-ops/commit-relay) | Autonomous multi-agent AI platform for GitHub repository lifecycle management. MoE routing, self-healing workers, LLM mesh gateway, RAG-enhanced context, enterprise governance. [Archived] | 2 |
 | [eagle-scout-extension](https://github.com/ry-ops/eagle-scout-extension) | Docker Desktop extension for Docker Scout security scanning | 2 |
 | [unifi-cloudflare-ddns](https://github.com/ry-ops/unifi-cloudflare-ddns) | Cloudflare Worker enabling UniFi devices to dynamically update DNS A/AAAA records | 2 |
+| [carrier-check](https://github.com/ry-ops/carrier-check) | A CSV of phone numbers in, the carrier for each one out, with your own Telnyx key. | 1 |
 | [cf-deploy](https://github.com/ry-ops/cf-deploy) | Shared GitHub Actions workflows for deploying Cloudflare Pages sites and Workers | 1 |
 | [DriveIQ](https://github.com/ry-ops/DriveIQ) | Intelligent vehicle management app — maintenance tracking, service reminders, CARFAX integration, and AI-powered manual consultation for any vehicle. | 1 |
 | [m0n0](https://github.com/ry-ops/m0n0) | Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines. | 1 |
@@ -120,7 +121,6 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [stackforge](https://github.com/ry-ops/stackforge) | A guided homelab infrastructure bootstrapper. k3s on bare-metal, k3d on Docker Desktop. One script, choose your adventure. | 1 |
 | [twinports-dev-tracker](https://github.com/ry-ops/twinports-dev-tracker) | Development activity in Duluth, MN and Superior, WI from public meeting agendas | 1 |
 | [ux-glass](https://github.com/ry-ops/ux-glass) | Control your iPhone from your Linux PC: AirPlay mirror + Bluetooth HID input in one app | 1 |
-| [carrier-check](https://github.com/ry-ops/carrier-check) | A CSV of phone numbers in, the carrier for each one out, with your own Telnyx key. | 0 |
 
 **Hardware · m5stack-lab**
 
