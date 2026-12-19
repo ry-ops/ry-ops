@@ -449,8 +449,6 @@ SITES = [
          "AFM Studio", "Apple's on-device model as a Mac app, a CLI, an MCP server and a local API.", "0 prompts leave your Mac", "laptop"),
     Site("cairn", "ry-ops/cairn", "https://ry-ops.github.io/cairn/", "Mac app · notebook",
          "Cairn", "A markdown notebook for the Mac, made like a pocket memo book.", "plain .md files you own", "book"),
-    Site("mrrobot", "ry-ops/mr-robot", "https://ry-ops.github.io/mr-robot/", "Kali · HackTheBox",
-         "Mr. Robot", "A HackTheBox co-pilot where Hat personas work one task board.", "11 Hat personas", "hats"),
     Site("m0n0", "ry-ops/m0n0", "https://ry-ops.github.io/m0n0/", "Theme · Kubuntu",
          "m0n0", "A strictly monochrome theme for Kubuntu and Ubuntu Server.", "ink, paper, five grays", "mono"),
     Site("liner", "m5stack-lab/Liner", "https://m5stack-lab.github.io/Liner/", "Firmware · e-paper",
@@ -519,15 +517,6 @@ def _art(kind: str, tl: Timeline, x: float, y: float, w: float, h: float) -> str
         stones = [(0, 116, 30, 11, "f-ink2"), (2, 96, 24, 10, "f-stone"), (-2, 79, 18, 8, "f-ink2"), (1, 65, 12, 6, "f-accent")]
         for i, (dx, yy, rx, ry, c) in enumerate(stones):
             o.append(f'<g class="{tl.cue(.5 + i * .3, .4, "up", dy=-14)}"><ellipse cx="{cx + dx}" cy="{y + yy}" rx="{rx}" ry="{ry}" class="{c}"/></g>')
-    elif kind == "hats":
-        o.append(f'<g {sh}><rect x="{cx - 80}" y="{y + 22}" width="160" height="72" rx="8" class="f-code"/></g>')
-        for i, s in enumerate(["> recon", "> exploit", "> report"]):
-            o.append(text(cx - 66, y + 44 + i * 18, s, "mono", 11.5, 500, "f-ok", extra='style="fill:#8cc29a"'))
-        o.append(f'<rect class="blink" x="{cx - 2}" y="{y + 70}" width="7" height="13" fill="#8cc29a"/>')
-        for i, (fill, stroke) in enumerate([("var(--panel)", "var(--ink)"), ("var(--pebble)", "var(--pebble)"), ("var(--ink)", "var(--ink)")]):
-            hx = cx - 66 + i * 46
-            o.append(f'<g class="hat" style="animation-delay:{i * 1.5}s"><path d="M{hx} {y + 140}h40M{hx + 6} {y + 140}c0-20 5-26 14-26s14 6 14 26" fill="{fill}" stroke="{stroke}" stroke-width="3" stroke-linejoin="round"/>'
-                     f'<rect x="{hx + 6}" y="{y + 130}" width="28" height="5" fill="var(--accent)"/></g>')
     elif kind == "mono":
         o.append(f'<g {sh}><rect x="{cx - 86}" y="{y + 22}" width="172" height="112" rx="8" class="f-panel"/></g>')
         o.append(f'<path d="M{cx - 86} {y + 42}h172" class="s-rule"/><circle cx="{cx - 74}" cy="{y + 32}" r="3.5" class="f-ink"/><circle cx="{cx - 62}" cy="{y + 32}" r="3.5" class="f-pebble"/>')
@@ -559,7 +548,6 @@ ART_CSS = (".led{animation:blink 1.6s steps(1) infinite}.blink{animation:blink 1
            ".spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
            ".pod{animation:pod 3s ease-in-out infinite}@keyframes pod{0%,100%{opacity:.4}50%{opacity:1}}"
            ".tok{opacity:.2;animation:tok 1.25s linear infinite}@keyframes tok{0%,100%{opacity:.2}30%{opacity:1}}"
-           ".hat{opacity:.4;animation:hat 4.5s infinite}@keyframes hat{0%,33%{opacity:1}34%,100%{opacity:.4}}"
            ".flash{animation:flash 9s steps(1) infinite}@keyframes flash{0%,88%{opacity:0}89%{opacity:1}91%{opacity:0}92%{opacity:.85}94%,100%{opacity:0}}")
 
 
