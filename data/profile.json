@@ -37,28 +37,6 @@
   },
   {
    "owner": "ry-ops",
-   "name": "carrier-check",
-   "full": "ry-ops/carrier-check",
-   "url": "https://github.com/ry-ops/carrier-check",
-   "desc": "A CSV of phone numbers in, the carrier for each one out, with your own Telnyx key.",
-   "stars": 1,
-   "forks": 0,
-   "lang": "JavaScript",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "cf-deploy",
-   "full": "ry-ops/cf-deploy",
-   "url": "https://github.com/ry-ops/cf-deploy",
-   "desc": "Shared GitHub Actions workflows for deploying Cloudflare Pages sites and Workers",
-   "stars": 1,
-   "forks": 0,
-   "lang": null,
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
    "name": "cloudflare-mcp-server",
    "full": "ry-ops/cloudflare-mcp-server",
    "url": "https://github.com/ry-ops/cloudflare-mcp-server",
@@ -147,33 +125,11 @@
   },
   {
    "owner": "ry-ops",
-   "name": "mr-robot",
-   "full": "ry-ops/mr-robot",
-   "url": "https://github.com/ry-ops/mr-robot",
-   "desc": "An ADR-driven security framework for Kali — a HackTheBox co-pilot orchestrating Hat-persona Claude agents across a shared arcade and a cross-engagement memory layer.",
-   "stars": 3,
-   "forks": 0,
-   "lang": "Python",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "playbooks",
-   "full": "ry-ops/playbooks",
-   "url": "https://github.com/ry-ops/playbooks",
-   "desc": "Mr. Robot unlock playbooks — declarative YAML task/finding rules",
-   "stars": 1,
-   "forks": 0,
-   "lang": null,
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
    "name": "proxmox-mcp-server",
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 167,
+   "stars": 168,
    "forks": 25,
    "lang": "Python",
    "fork": false
@@ -191,39 +147,6 @@
   },
   {
    "owner": "ry-ops",
-   "name": "receipts",
-   "full": "ry-ops/receipts",
-   "url": "https://github.com/ry-ops/receipts",
-   "desc": "Archived: moved into the ry-ops.dev blog. See ry-ops.dev/category/receipts",
-   "stars": 1,
-   "forks": 0,
-   "lang": "Python",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "secops-mcp",
-   "full": "ry-ops/secops-mcp",
-   "url": "https://github.com/ry-ops/secops-mcp",
-   "desc": "MCP server: Wazuh/Sandfly/Checkmk alerts -> reviewable Ansible remediation",
-   "stars": 1,
-   "forks": 0,
-   "lang": "Python",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "sentinel-forge",
-   "full": "ry-ops/sentinel-forge",
-   "url": "https://github.com/ry-ops/sentinel-forge",
-   "desc": "Red vs Blue Team Security Testing Lab - Automated security exercises with multi-perspective threat detection (Red/Blue/Purple/Black Hat)",
-   "stars": 1,
-   "forks": 0,
-   "lang": "HCL",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
    "name": "sigil",
    "full": "ry-ops/sigil",
    "url": "https://github.com/ry-ops/sigil",
@@ -231,28 +154,6 @@
    "stars": 1,
    "forks": 0,
    "lang": "JavaScript",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "spudger",
-   "full": "ry-ops/spudger",
-   "url": "https://github.com/ry-ops/spudger",
-   "desc": "Pry open your own Samsung Tizen TV — sideload your own apps via Samsung's sanctioned developer tools. No piracy, no DRM circumvention.",
-   "stars": 1,
-   "forks": 0,
-   "lang": "HTML",
-   "fork": false
-  },
-  {
-   "owner": "ry-ops",
-   "name": "stackforge",
-   "full": "ry-ops/stackforge",
-   "url": "https://github.com/ry-ops/stackforge",
-   "desc": "A guided homelab infrastructure bootstrapper. k3s on bare-metal, k3d on Docker Desktop. One script, choose your adventure.",
-   "stars": 1,
-   "forks": 0,
-   "lang": "HTML",
    "fork": false
   },
   {
@@ -448,5 +349,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 18, 2026"
+ "updated": "Dec 19, 2026"
 }

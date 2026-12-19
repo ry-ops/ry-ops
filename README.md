@@ -28,7 +28,7 @@ Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let
 <a href="https://github.com/ry-ops/proxmox-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514" alt="Latest release"></a>
 </p>
 
-My biggest project, and it grows every week: 167 stars and 25 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
+My biggest project, and it grows every week: 168 stars and 25 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-002.svg"><img src="assets/light/h-002.svg" width="100%" alt="002 Why people pick these tools"></picture>
 
@@ -41,7 +41,7 @@ Each one has a page that explains it in plain words, with real examples and a qu
 <p align="center">
 <a href="https://ry-ops.github.io/proxmox-mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-proxmox.svg"><img src="assets/light/site-proxmox.svg" width="32%" alt="proxmox-mcp-server: Let Claude manage Proxmox VE, within limits you set."></picture></a> <a href="https://ry-ops.github.io/unifi-mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-unifi.svg"><img src="assets/light/site-unifi.svg" width="32%" alt="unifi-mcp-server: Ask your UniFi network anything, through api.ui.com."></picture></a> <a href="https://ry-ops.github.io/fortigate-mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-fortigate.svg"><img src="assets/light/site-fortigate.svg" width="32%" alt="fortigate-mcp-server: Audit and run a FortiGate from Claude, with guard rails before every write."></picture></a>
 <a href="https://ry-ops.github.io/k3s-mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-k3s.svg"><img src="assets/light/site-k3s.svg" width="32%" alt="k3s-mcp-server: Run your K3s cluster from a conversation, within its RBAC."></picture></a> <a href="https://ry-ops.github.io/afm-studio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-afm.svg"><img src="assets/light/site-afm.svg" width="32%" alt="AFM Studio: Apple&#x27;s on-device model as a Mac app, a CLI, an MCP server and a local API."></picture></a> <a href="https://ry-ops.github.io/cairn/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-cairn.svg"><img src="assets/light/site-cairn.svg" width="32%" alt="Cairn: A markdown notebook for the Mac, made like a pocket memo book."></picture></a>
-<a href="https://ry-ops.github.io/mr-robot/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-mrrobot.svg"><img src="assets/light/site-mrrobot.svg" width="32%" alt="Mr. Robot: A HackTheBox co-pilot where Hat personas work one task board."></picture></a> <a href="https://ry-ops.github.io/m0n0/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-m0n0.svg"><img src="assets/light/site-m0n0.svg" width="32%" alt="m0n0: A strictly monochrome theme for Kubuntu and Ubuntu Server."></picture></a> <a href="https://m5stack-lab.github.io/Liner/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-liner.svg"><img src="assets/light/site-liner.svg" width="32%" alt="Liner: Now-playing liner notes for Volumio, on six-color e-paper."></picture></a>
+<a href="https://ry-ops.github.io/m0n0/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-m0n0.svg"><img src="assets/light/site-m0n0.svg" width="32%" alt="m0n0: A strictly monochrome theme for Kubuntu and Ubuntu Server."></picture></a> <a href="https://m5stack-lab.github.io/Liner/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/site-liner.svg"><img src="assets/light/site-liner.svg" width="32%" alt="Liner: Now-playing liner notes for Volumio, on six-color e-paper."></picture></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-004.svg"><img src="assets/light/h-004.svg" width="100%" alt="004 The MCP fleet"></picture>
@@ -88,7 +88,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 
 | Repo | What it is | ★ |
 |---|---|--:|
-| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 167 |
+| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 168 |
 | [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for the full UniFi Network API, cloud-only through unifi.ui.com | 18 |
 | [fortigate-mcp-server](https://github.com/ry-ops/fortigate-mcp-server) | MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code. | 8 |
 | [k3s-mcp-server](https://github.com/ry-ops/k3s-mcp-server) | MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC | 6 |
@@ -96,29 +96,20 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [cloudflare-mcp-server](https://github.com/ry-ops/cloudflare-mcp-server) | Cloudflare MCP Server | 2 |
 | [aiana](https://github.com/ry-ops/aiana) | AI conversation attendant for Claude Code - monitors and records conversations in real-time via Claude Code API | 1 |
 | [eagle-scout](https://github.com/ry-ops/eagle-scout) | MCP server for Docker Scout - container security scanning | 1 |
-| [secops-mcp](https://github.com/ry-ops/secops-mcp) | MCP server: Wazuh/Sandfly/Checkmk alerts -> reviewable Ansible remediation | 1 |
 
 **Apps, tools and experiments**
 
 | Repo | What it is | ★ |
 |---|---|--:|
 | [afm-studio](https://github.com/ry-ops/afm-studio) | Apple's on-device foundation model as a Mac app, a CLI, an MCP server for Claude, and a local OpenAI-compatible API. Pure Swift. | 3 |
-| [mr-robot](https://github.com/ry-ops/mr-robot) | An ADR-driven security framework for Kali — a HackTheBox co-pilot orchestrating Hat-persona Claude agents across a shared arcade and a cross-engagement memory layer. | 3 |
 | [cairn](https://github.com/ry-ops/cairn) | Cairn: a markdown notebook app for the Mac, styled like a pocket memo book. Plain .md files you own, GitHub sync, animated covers. | 2 |
 | [commit-relay](https://github.com/ry-ops/commit-relay) | Autonomous multi-agent AI platform for GitHub repository lifecycle management. MoE routing, self-healing workers, LLM mesh gateway, RAG-enhanced context, enterprise governance. [Archived] | 2 |
 | [eagle-scout-extension](https://github.com/ry-ops/eagle-scout-extension) | Docker Desktop extension for Docker Scout security scanning | 2 |
 | [unifi-cloudflare-ddns](https://github.com/ry-ops/unifi-cloudflare-ddns) | Cloudflare Worker enabling UniFi devices to dynamically update DNS A/AAAA records | 2 |
-| [carrier-check](https://github.com/ry-ops/carrier-check) | A CSV of phone numbers in, the carrier for each one out, with your own Telnyx key. | 1 |
-| [cf-deploy](https://github.com/ry-ops/cf-deploy) | Shared GitHub Actions workflows for deploying Cloudflare Pages sites and Workers | 1 |
 | [DriveIQ](https://github.com/ry-ops/DriveIQ) | Intelligent vehicle management app — maintenance tracking, service reminders, CARFAX integration, and AI-powered manual consultation for any vehicle. | 1 |
 | [m0n0](https://github.com/ry-ops/m0n0) | Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines. | 1 |
-| [playbooks](https://github.com/ry-ops/playbooks) | Mr. Robot unlock playbooks — declarative YAML task/finding rules | 1 |
 | [rawk-on](https://github.com/ry-ops/rawk-on) | Add songs from The Current's on-air playlist to a daily TIDAL or Spotify playlist — a Chrome (MV3) extension. | 1 |
-| [receipts](https://github.com/ry-ops/receipts) | Archived: moved into the ry-ops.dev blog. See ry-ops.dev/category/receipts | 1 |
-| [sentinel-forge](https://github.com/ry-ops/sentinel-forge) | Red vs Blue Team Security Testing Lab - Automated security exercises with multi-perspective threat detection (Red/Blue/Purple/Black Hat) | 1 |
 | [sigil](https://github.com/ry-ops/sigil) | A no-frills QR code generator that never keeps your link. Add your logo, pick a style, download PNG or SVG. | 1 |
-| [spudger](https://github.com/ry-ops/spudger) | Pry open your own Samsung Tizen TV — sideload your own apps via Samsung's sanctioned developer tools. No piracy, no DRM circumvention. | 1 |
-| [stackforge](https://github.com/ry-ops/stackforge) | A guided homelab infrastructure bootstrapper. k3s on bare-metal, k3d on Docker Desktop. One script, choose your adventure. | 1 |
 | [twinports-dev-tracker](https://github.com/ry-ops/twinports-dev-tracker) | Development activity in Duluth, MN and Superior, WI from public meeting agendas | 1 |
 | [ux-glass](https://github.com/ry-ops/ux-glass) | Control your iPhone from your Linux PC: AirPlay mirror + Bluetooth HID input in one app | 1 |
 
