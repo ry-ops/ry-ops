@@ -37,6 +37,17 @@
   },
   {
    "owner": "ry-ops",
+   "name": "cf-deploy",
+   "full": "ry-ops/cf-deploy",
+   "url": "https://github.com/ry-ops/cf-deploy",
+   "desc": "Shared GitHub Actions workflows for deploying Cloudflare Pages sites and Workers",
+   "stars": 1,
+   "forks": 0,
+   "lang": null,
+   "fork": false
+  },
+  {
+   "owner": "ry-ops",
    "name": "cloudflare-mcp-server",
    "full": "ry-ops/cloudflare-mcp-server",
    "url": "https://github.com/ry-ops/cloudflare-mcp-server",
