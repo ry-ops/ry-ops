@@ -453,6 +453,18 @@ SITES = [
          "m0n0", "A strictly monochrome theme for Kubuntu and Ubuntu Server.", "ink, paper, five grays", "mono"),
     Site("liner", "m5stack-lab/Liner", "https://m5stack-lab.github.io/Liner/", "Firmware · e-paper",
          "Liner", "Now-playing liner notes for Volumio, on six-color e-paper.", "6 e-paper inks", "epaper"),
+    Site("driveiq", "ry-ops/DriveIQ", "https://ry-ops.github.io/DriveIQ/", "App · car maintenance",
+         "DriveIQ", "Know what your car needs next, from its own records and manuals.", "on your own Cloudflare", "gauge"),
+    Site("rawk-on", "ry-ops/rawk-on", "https://ry-ops.github.io/rawk-on/", "Chrome extension · music",
+         "Rawk On", "Hear it on The Current, keep it on TIDAL or Spotify in one click.", "11 stations", "radio"),
+    Site("signet", "ry-ops/signet", "https://ry-ops.github.io/signet/", "Web tool · email security",
+         "Signet", "Can someone send mail as you? Your domain's records, scored out of 100.", "7 kinds of record", "envelope"),
+    Site("sigil", "ry-ops/sigil", "https://ry-ops.github.io/sigil/", "Web tool · QR codes",
+         "sigil", "QR codes with your logo, from a page that forgets your link.", "0 links saved or sent", "qr"),
+    Site("twinports", "ry-ops/twinports-dev-tracker", "https://ry-ops.github.io/twinports-dev-tracker/", "Map · city planning",
+         "Twin Ports tracker", "What's being built in Duluth, Hermantown and Superior, from city agendas.", "checked every morning", "map"),
+    Site("ux-glass", "ry-ops/ux-glass", "https://ry-ops.github.io/ux-glass/", "Linux app · iPhone",
+         "ux-glass", "Your iPhone in a window on Linux. Click it, and the phone taps.", "AirPlay + Bluetooth LE", "mirror"),
 ]
 
 
@@ -538,6 +550,75 @@ def _art(kind: str, tl: Timeline, x: float, y: float, w: float, h: float) -> str
         for i, c in enumerate(inks):
             o.append(f'<rect x="{cx - 62 + i * 21}" y="{y + 110}" width="17" height="17" rx="2" fill="{c}" stroke="#d8d4c9" stroke-width=".6"/>')
         o.append(f'<rect class="flash" x="{cx - 70}" y="{y + 28}" width="140" height="108" rx="3" fill="#161514" opacity="0"/>')
+    elif kind == "gauge":
+        gy = y + 112
+        o.append(f'<g {sh}><circle cx="{cx}" cy="{gy - 14}" r="70" class="f-ink"/></g>')
+        for i in range(9):
+            a = math.radians(-210 + i * 30)
+            c = "s-accent" if i > 6 else "s-panel"
+            o.append(f'<path d="M{cx + 52 * math.cos(a):.1f} {gy - 14 + 52 * math.sin(a):.1f}L{cx + 61 * math.cos(a):.1f} {gy - 14 + 61 * math.sin(a):.1f}" class="{c}" style="stroke-width:3" stroke-linecap="round"/>')
+        o.append(f'<g transform="translate({cx} {gy - 14})"><g class="needle"><path d="M0 0L-36-21" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></g><circle r="7" class="f-accent"/></g>')
+        o.append(f'<rect x="{cx - 28}" y="{gy + 14}" width="56" height="18" rx="4" class="f-stone"/>' + text(cx, gy + 27, "38,450", "mono", 11, 600, "f-bg", "middle"))
+        for i, c in enumerate(("f-accent", "f-sun", "f-ok")):
+            o.append(f'<circle cx="{cx + 100}" cy="{y + 62 + i * 26}" r="7" class="{c} led" style="animation-delay:{i * .5}s"/>')
+    elif kind == "radio":
+        o.append(f'<path d="M{cx + 48} {y + 50}L{cx + 78} {y + 16}" class="s-ink" style="stroke-width:3" stroke-linecap="round"/>')
+        o.append(f'<g {sh}><rect x="{cx - 88}" y="{y + 48}" width="176" height="94" rx="12" class="f-accent"/></g>')
+        o.append(f'<circle cx="{cx - 44}" cy="{y + 95}" r="32" class="f-ink"/>')
+        for r in (22, 12):
+            o.append(f'<circle class="wave" cx="{cx - 44}" cy="{y + 95}" r="{r}" fill="none" stroke="var(--sun)" stroke-width="3" style="animation-delay:{(22 - r) * .03:.1f}s"/>')
+        o.append(f'<rect x="{cx + 2}" y="{y + 64}" width="74" height="24" rx="4" fill="#f2f0e9"/>'
+                 f'<path d="M{cx + 10} {y + 80}h58" stroke="#97948b" stroke-width="2" stroke-dasharray="1.5 6"/><rect class="slide" x="{cx + 14}" y="{y + 67}" width="3" height="18" fill="#d9442a"/>')
+        o.append(f'<g class="{tl.cue(1.0, .4, "scale")}"><rect x="{cx + 2}" y="{y + 102}" width="74" height="24" rx="12" fill="#161514"/>'
+                 + check(cx + 11, y + 108, 11, "", 2.4).replace('class=""', 'style="stroke:#f2f0e9"') + text(cx + 47, y + 118, "Added", "mono", 10.5, 600, "", "middle", extra='style="fill:#f2f0e9"') + "</g>")
+    elif kind == "envelope":
+        o.append(f'<g {sh}><rect x="{cx - 84}" y="{y + 34}" width="136" height="92" rx="8" class="f-panel"/></g>')
+        o.append(f'<path d="M{cx - 80} {y + 40}L{cx - 16} {y + 88}L{cx + 48} {y + 40}" fill="none" class="s-stone" style="stroke:var(--stone);stroke-width:2.5" stroke-linejoin="round"/>')
+        o.append(f'<g class="{tl.cue(.6, .4, "scale")}"><circle cx="{cx - 16}" cy="{y + 88}" r="16" class="f-accent"/>' + star(cx - 16, y + 88, 8, "f-panel") + "</g>")
+        for i, w in enumerate(("SPF", "DKIM", "DMARC")):
+            yy = y + 50 + i * 32
+            o.append(f'<g class="{tl.cue(1.1 + i * .35, .35, "up", dy=8)}"><g {sh}><rect x="{cx + 32}" y="{yy}" width="78" height="24" rx="12" class="f-ok"/></g>'
+                     + check(cx + 42, yy + 7, 10, "s-panel", 2.4) + text(cx + 59, yy + 16, w, "mono", 10.5, 600, "f-panel") + "</g>")
+    elif kind == "qr":
+        # a drawing of a code, not one that scans: finder squares, a logo gap, and a fixed scatter of dots
+        m, n = 6, 21
+        x0, yq = cx - n * m / 2, y + 88 - n * m / 2
+        o.append(f'<g {sh}><rect x="{x0 - 10}" y="{yq - 10}" width="{n * m + 20}" height="{n * m + 20}" rx="10" fill="#faf9f5"/></g>')
+        for fx, fy in ((0, 0), (14, 0), (0, 14)):
+            o.append(f'<rect x="{x0 + fx * m + 3}" y="{yq + fy * m + 3}" width="36" height="36" rx="9" fill="none" stroke="#161514" stroke-width="6"/>'
+                     f'<rect x="{x0 + fx * m + 12}" y="{yq + fy * m + 12}" width="18" height="18" rx="5" fill="#d9442a"/>')
+        dots = ""
+        for r in range(n):
+            for c in range(n):
+                finder = (r < 8 and (c < 8 or c > 12)) or (r > 12 and c < 8)
+                if finder or (7 <= r <= 13 and 7 <= c <= 13) or (r * 7 + c * 11 + r * c * 3) % 5 > 1:
+                    continue
+                dots += f'<circle cx="{x0 + c * m + 3}" cy="{yq + r * m + 3}" r="2.7"/>'
+        o.append(f'<g fill="#161514">{dots}</g>')
+        o.append(f'<g class="{tl.cue(.6, .4, "scale")}"><circle cx="{cx}" cy="{y + 88}" r="17" fill="#2b5fa8"/>' + star(cx, y + 88, 9, "").replace('class=""', 'fill="#faf9f5"') + "</g>")
+    elif kind == "map":
+        o.append(f'<g {sh}><rect x="{cx - 94}" y="{y + 22}" width="188" height="130" rx="8" class="f-panel"/></g>')
+        o.append(f'<path d="M{cx + 94} {y + 40}C{cx + 40} {y + 62} {cx + 34} {y + 84} {cx - 10} {y + 100}S{cx - 60} {y + 128} {cx - 74} {y + 152}H{cx + 86}a8 8 0 0 0 8-8z" class="f-blue" opacity=".8"/>')
+        o.append(f'<path d="M{cx + 94} {y + 112}C{cx + 60} {y + 110} {cx + 40} {y + 122} {cx + 16} {y + 152}H{cx + 86}a8 8 0 0 0 8-8z" class="f-panel"/>')
+        o.append(f'<path d="M{cx - 94} {y + 58}L{cx - 20} {y + 22}M{cx - 94} {y + 96}L{cx + 50} {y + 22}M{cx - 70} {y + 22}L{cx - 34} {y + 104}M{cx - 14} {y + 22}L{cx + 8} {y + 86}" style="stroke:var(--clay2);stroke-width:3" fill="none"/>')
+        for i, (dx, dy, c) in enumerate(((-56, 78, "f-accent"), (14, 62, "f-sun"), (62, 138, "f-accent"))):
+            px, py = cx + dx, y + dy
+            o.append(f'<g class="{tl.cue(.5 + i * .35, .4, "up", dy=-14)}"><path d="M{px} {py}c-5-9-12-14-12-23a12 12 0 0 1 24 0c0 9-7 14-12 23z" class="{c}"/><circle cx="{px}" cy="{py - 23}" r="4.5" class="f-panel"/></g>')
+    elif kind == "mirror":
+        o.append(f'<g {sh}><rect x="{cx - 108}" y="{y + 34}" width="56" height="108" rx="11" class="f-ink"/></g>'
+                 f'<rect x="{cx - 103}" y="{y + 39}" width="46" height="98" rx="7" class="f-panel"/>')
+        o.append(f'<g {sh}><rect x="{cx - 14}" y="{y + 26}" width="124" height="96" rx="7" class="f-ink"/></g>'
+                 f'<rect x="{cx - 8}" y="{y + 32}" width="112" height="84" rx="3" class="f-clay"/>'
+                 f'<path d="M{cx + 38} {y + 122}h20l4 18h-28z" class="f-clay2"/><rect x="{cx + 20}" y="{y + 138}" width="56" height="6" rx="3" class="f-ink"/>')
+        o.append(f'<rect x="{cx + 28}" y="{y + 36}" width="40" height="76" rx="6" class="f-panel"/>')
+        for ox, oy, sz, gap in ((cx - 98, y + 50, 9, 13.5), (cx + 32, y + 44, 8, 12)):
+            for i, c in enumerate(("f-blue", "f-ok", "f-sun", "f-clay2", "f-accent", "f-clay2")):
+                o.append(f'<rect x="{ox + i % 3 * gap}" y="{oy + i // 3 * gap}" width="{sz}" height="{sz}" rx="2.4" class="{c}"/>')
+        for i in range(3):
+            o.append(f'<circle class="tok" style="animation-delay:{i * .25}s" cx="{cx - 42 + i * 10}" cy="{y + 72}" r="2.6" fill="var(--blue)"/>'
+                     f'<circle class="tok" style="animation-delay:{(2 - i) * .25}s" cx="{cx - 42 + i * 10}" cy="{y + 92}" r="2.6" fill="var(--accent)"/>')
+        o.append(f'<circle class="pulse" cx="{cx - 80}" cy="{y + 68}" r="11" fill="none" stroke="var(--accent)" stroke-width="2.5"/>')
+        o.append(f'<path d="M{cx + 48} {y + 60}l0 17 4.5-4 3.5 7 3.5-1.8-3.5-6.7 6-.6z" class="f-ink" style="stroke:var(--panel);stroke-width:1.2"/>')
     return "".join(o)
 
 
@@ -548,7 +629,9 @@ ART_CSS = (".led{animation:blink 1.6s steps(1) infinite}.blink{animation:blink 1
            ".spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
            ".pod{animation:pod 3s ease-in-out infinite}@keyframes pod{0%,100%{opacity:.4}50%{opacity:1}}"
            ".tok{opacity:.2;animation:tok 1.25s linear infinite}@keyframes tok{0%,100%{opacity:.2}30%{opacity:1}}"
-           ".flash{animation:flash 9s steps(1) infinite}@keyframes flash{0%,88%{opacity:0}89%{opacity:1}91%{opacity:0}92%{opacity:.85}94%,100%{opacity:0}}")
+           ".flash{animation:flash 9s steps(1) infinite}@keyframes flash{0%,88%{opacity:0}89%{opacity:1}91%{opacity:0}92%{opacity:.85}94%,100%{opacity:0}}"
+           ".needle{animation:needle 6s ease-in-out infinite}@keyframes needle{0%,100%{transform:none}50%{transform:rotate(75deg)}}"
+           ".slide{animation:slide 7s ease-in-out infinite}@keyframes slide{0%,100%{transform:none}50%{transform:translateX(44px)}}")
 
 
 def cover(site: Site, n: int, stars: int | None) -> Piece:
@@ -667,7 +750,7 @@ def glance(n_repos: int, stars: int, n_mcp: int, n_sites: int, since: int, year:
         pct = f"{round(100 * n / total)}%"
         o.append(f'<rect x="{lx}" y="{by + 28}" width="10" height="10" rx="2" class="{cls}"/>'
                  + text(lx + 16, by + 37.5, nm, "sans", 13, 500, "f-ink2") + text(lx + 20 + measure(nm, "sans", 13, 500), by + 37.5, pct, "sans", 13, 400, "f-stone"))
-        lx += 20 + measure(nm, "sans", 13, 500) + measure(pct, "sans", 13, 400) + 26
+        lx += 20 + measure(nm, "sans", 13, 500) + measure(pct, "sans", 13, 400) + 14
     desc = (f"At a glance: {n_repos} public repos, {stars} stars earned, {n_mcp} MCP servers, {n_sites} projects with their own site, "
             f"shipping since {since}. Languages by public repo: " + ", ".join(f"{nm} {round(100 * n / total)}%" for nm, n, _ in segs) + ".")
     return Piece("glance", W, H, "At a glance", desc, "".join(o), tl.css())
