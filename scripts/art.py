@@ -465,6 +465,16 @@ SITES = [
          "Twin Ports tracker", "What's being built in Duluth, Hermantown and Superior, from city agendas.", "checked every morning", "map"),
     Site("ux-glass", "ry-ops/ux-glass", "https://ry-ops.github.io/ux-glass/", "Linux app · iPhone",
          "ux-glass", "Your iPhone in a window on Linux. Click it, and the phone taps.", "AirPlay + Bluetooth LE", "mirror"),
+    Site("getoutwi", "", "https://getoutwi.com/", "Guide · state parks",
+         "Get Out & Wisconsin", "Every Wisconsin state park, forest and trail, by month and activity.", "124 places, one sticker", "park"),
+    Site("aiana", "ry-ops/aiana", "https://ry-ops.github.io/aiana/", "MCP · Claude Code",
+         "Aiana", "A memory for Claude Code, so each session builds on the last.", "9 tools", "memory"),
+    Site("cloudflare", "ry-ops/cloudflare-mcp-server", "https://ry-ops.github.io/cloudflare-mcp-server/", "MCP · Cloudflare",
+         "cloudflare-mcp-server", "The whole Cloudflare API from a conversation, with deletes off.", "73 tools", "cloud"),
+    Site("starlink", "ry-ops/starlink-enterprise-mcp-server", "https://ry-ops.github.io/starlink-enterprise-mcp-server/", "MCP · Starlink",
+         "starlink-enterprise-mcp", "Your whole Starlink fleet, one question away. It only reads.", "12 tools", "dish"),
+    Site("ddns", "ry-ops/unifi-cloudflare-ddns", "https://ry-ops.github.io/unifi-cloudflare-ddns/", "Worker · UniFi",
+         "unifi-cloudflare-ddns", "Your home IP changes. Your domain keeps up.", "IPv4 + IPv6", "house"),
 ]
 
 
@@ -619,6 +629,61 @@ def _art(kind: str, tl: Timeline, x: float, y: float, w: float, h: float) -> str
                      f'<circle class="tok" style="animation-delay:{(2 - i) * .25}s" cx="{cx - 42 + i * 10}" cy="{y + 92}" r="2.6" fill="var(--accent)"/>')
         o.append(f'<circle class="pulse" cx="{cx - 80}" cy="{y + 68}" r="11" fill="none" stroke="var(--accent)" stroke-width="2.5"/>')
         o.append(f'<path d="M{cx + 48} {y + 60}l0 17 4.5-4 3.5 7 3.5-1.8-3.5-6.7 6-.6z" class="f-ink" style="stroke:var(--panel);stroke-width:1.2"/>')
+    elif kind == "park":
+        o.append(f'<circle cx="{cx + 62}" cy="{y + 50}" r="20" class="f-sun pulse"/>')
+        o.append(f'<path d="M{x} {y + 104}Q{cx - 70} {y + 66} {cx - 4} {y + 96}T{x + w} {y + 88}V{y + h}H{x}z" class="f-clay2"/>')
+        for tx, ty, k in ((cx - 98, y + 118, 1.0), (cx - 66, y + 124, 1.3), (cx + 84, y + 114, 1.1)):
+            o.append(f'<g transform="translate({tx} {ty}) scale({k})"><rect x="-3" y="-4" width="6" height="12" class="f-ink"/>'
+                     '<path d="M0-52l15 24h-7l12 24h-40l12-24h-7z" class="f-ok"/></g>')
+        o.append(f'<path d="M{x} {y + 130}Q{cx} {y + 108} {x + w} {y + 132}V{y + h}H{x}z" class="f-ok"/>')
+        o.append(f'<path d="M{cx - 6} {y + h}C{cx - 30} {y + 150} {cx + 40} {y + 142} {cx + 16} {y + 122}" fill="none" style="stroke:var(--kraft);stroke-width:7;stroke-linecap:round"/>')
+        o.append(f'<g class="{tl.cue(.6, .4, "up", dy=-14)}"><path d="M{cx + 16} {y + 120}c-7-12-17-19-17-32a17 17 0 0 1 34 0c0 13-10 20-17 32z" class="f-accent"/><circle cx="{cx + 16}" cy="{y + 87}" r="6" class="f-panel"/></g>')
+    elif kind == "memory":
+        o.append(f'<g {sh}><rect x="{cx - 112}" y="{y + 24}" width="96" height="62" rx="8" class="f-ink"/></g>'
+                 f'<g {sh}><rect x="{cx + 16}" y="{y + 24}" width="96" height="62" rx="8" class="f-ink"/></g>')
+        o.append(text(cx - 102, y + 44, "monday", "mono", 10, 500, "f-stone") + text(cx - 102, y + 66, "uv, not pip", "mono", 11, 600, "f-bg"))
+        o.append(text(cx + 26, y + 44, "friday", "mono", 10, 500, "f-stone")
+                 + f'<g class="{tl.cue(1.8, .4, "fade")}">' + text(cx + 26, y + 66, "$ uv add", "mono", 11, 600, "f-bg") + "</g>")
+        o.append(f'<path d="M{cx - 64} {y + 88}v18q0 12 12 12h12M{cx + 40} {y + 118}h12q12 0 12-12v-18" fill="none" class="s-accent" style="stroke-width:2.5" stroke-dasharray="2 6" stroke-linecap="round"/>')
+        o.append(f'<g class="{tl.cue(.8, .4, "scale")}"><g {sh}><rect x="{cx - 38}" y="{y + 96}" width="76" height="52" rx="8" class="f-kraft"/></g>'
+                 f'<path d="M{cx - 26} {y + 112}h52M{cx - 26} {y + 122}h40M{cx - 26} {y + 132}h46" style="stroke:var(--ink);stroke-width:2.5;opacity:.65" stroke-linecap="round"/></g>')
+    elif kind == "cloud":
+        o.append(f'<g {sh}><path d="M{cx - 62} {y + 98}a26 26 0 0 1 4-51a40 40 0 0 1 75-9a30 30 0 0 1 45 26a17 17 0 0 1 2 34z" class="f-accent"/></g>')
+        for i, wd in enumerate(("DNS", "R2", "D1", "KV")):
+            o.append(f'<g class="{tl.cue(.6 + i * .25, .35, "up", dy=8)}"><g {sh}><rect x="{cx - 98 + i * 50}" y="{y + 116}" width="44" height="28" rx="7" class="f-panel"/></g>'
+                     + text(cx - 76 + i * 50, y + 134, wd, "mono", 11, 600, "f-ink", "middle") + "</g>")
+        for i in range(3):
+            o.append(f'<circle class="tok" style="animation-delay:{i * .25}s" cx="{cx - 14 + i * 16}" cy="{y + 74}" r="4.5" fill="#f2f0e9"/>')
+    elif kind == "layers":
+        for i, c in enumerate(("f-ink", "f-clay2", "f-stone", "f-accent")):
+            yy = y + 28 + i * 31
+            o.append(f'<g {sh}><rect x="{cx - 80}" y="{yy}" width="136" height="25" rx="6" class="{c}"/></g>')
+        for i in range(3):
+            o.append(f'<g class="{tl.cue(.6 + i * .3, .35, "scale")}"><circle cx="{cx + 82}" cy="{y + 40.5 + i * 31}" r="10" class="f-ok"/>' + check(cx + 77, y + 36 + i * 31, 10, "s-panel", 2.4) + "</g>")
+        o.append(f'<g class="{tl.cue(1.6, .4, "scale")}"><circle cx="{cx + 82}" cy="{y + 133.5}" r="10" class="f-accent"/><path d="M{cx + 82} {y + 128}v6M{cx + 82} {y + 138.2}v.1" style="stroke:var(--panel);stroke-width:2.6" stroke-linecap="round"/></g>')
+        o.append(f'<path class="pulse" d="M{cx - 94} {y + 118}h164" style="stroke:var(--accent);stroke-width:2.5" stroke-linecap="round"/>')
+    elif kind == "dish":
+        o.append(f'<path d="M{x} {y + 66}Q{cx} {y + 4} {x + w} {y + 66}" fill="none" class="s-rule" style="stroke-width:1.5"/>')
+        for i, (sx, sy) in enumerate(((cx - 80, y + 46), (cx, y + 35), (cx + 80, y + 46))):
+            o.append(f'<path class="pulse" style="animation-delay:{i * .5}s;stroke:var(--{"accent" if i == 1 else "stone"});stroke-width:2" d="M{sx} {sy + 12}L{cx + (i - 1) * 74} {y + 102}" stroke-dasharray="2 6" stroke-linecap="round"/>')
+            o.append(f'<rect x="{sx - 7}" y="{sy - 6}" width="14" height="12" rx="2" class="f-ink"/><rect x="{sx - 30}" y="{sy - 4}" width="20" height="8" rx="1.5" class="f-blue"/><rect x="{sx + 10}" y="{sy - 4}" width="20" height="8" rx="1.5" class="f-blue"/>')
+        o.append(f'<path d="M{x} {y + 146}Q{cx} {y + 124} {x + w} {y + 146}V{y + h}H{x}z" class="f-clay2"/>')
+        for i in range(3):
+            dx, dy = cx + (i - 1) * 74, y + (112 if i != 1 else 108)
+            o.append(f'<path d="M{dx} {dy}v28M{dx - 13} {dy + 28}h26" class="s-ink" style="stroke-width:3" stroke-linecap="round"/>'
+                     f'<ellipse cx="{dx}" cy="{dy}" rx="26" ry="9" transform="rotate(-14 {dx} {dy})" class="{"f-accent" if i == 1 else "f-ok"}"/>')
+    elif kind == "house":
+        o.append(f'<g {sh}><path d="M{cx - 112} {y + 84}l50-42 50 42v58h-100z" class="f-ink"/></g>')
+        o.append(f'<rect x="{cx - 94}" y="{y + 104}" width="64" height="20" rx="5" class="f-stone"/>')
+        for i, c in enumerate(("f-ok", "f-ok", "f-sun")):
+            o.append(f'<circle cx="{cx - 84 + i * 10}" cy="{y + 114}" r="3" class="{c} led" style="animation-delay:{i * .4}s"/>')
+        for i in range(4):
+            o.append(f'<circle class="tok" style="animation-delay:{i * .2}s" cx="{cx - 2 + i * 10}" cy="{y + 96}" r="2.8" fill="var(--accent)"/>')
+        o.append(f'<g {sh}><rect x="{cx + 40}" y="{y + 42}" width="74" height="100" rx="9" class="f-panel"/></g>')
+        o.append(text(cx + 50, y + 62, "A home", "mono", 11, 600))
+        o.append(text(cx + 50, y + 82, "…100.7", "mono", 11, 500, "f-stone") + f'<path d="M{cx + 49} {y + 78}h42" class="s-stone" style="stroke:var(--stone);stroke-width:1.5"/>')
+        o.append(f'<g class="{tl.cue(1.2, .4, "up", dy=8)}"><rect x="{cx + 47}" y="{y + 94}" width="60" height="22" rx="6" class="f-accent"/>' + text(cx + 77, y + 109, "…113.42", "mono", 11, 600, "f-panel", "middle") + "</g>")
+        o.append(f'<g class="{tl.cue(1.7, .4, "scale")}">' + check(cx + 52, y + 124, 10, "s-ok", 2.4) + text(cx + 68, y + 133, "live", "mono", 10, 500, "f-stone") + "</g>")
     return "".join(o)
 
 
@@ -672,10 +737,10 @@ FLEET = [  # label, tools (as each project's own site counts them; blank when it
     ("k3s", "80", "K3s clusters, scoped by your kubeconfig's RBAC"),
     ("afm-studio", "15", "Apple's on-device model, from Claude"),
     ("cairn", "7", "Cairn notebooks: plain markdown on your Mac"),
-    ("starlink", "", "Starlink Enterprise · terminal fleet"),
-    ("cloudflare", "", "Cloudflare · DNS, Workers, zones"),
+    ("starlink", "12", "Starlink Enterprise · terminal fleet"),
+    ("cloudflare", "73", "Cloudflare · DNS, Workers, zones"),
     ("eagle-scout", "", "Docker Scout · CVE and SBOM scanning"),
-    ("aiana", "", "Claude Code · conversation memory"),
+    ("aiana", "9", "Claude Code · conversation memory"),
     ("secops", "", "Wazuh, Sandfly, Checkmk alerts · reviewable Ansible fixes"),
 ]
 
