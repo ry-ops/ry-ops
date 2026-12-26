@@ -9,9 +9,11 @@ on:
     paths: ["scripts/**"]
 
 # main takes changes only through pull requests (git-steer's ruleset), so the
-# refresh opens one and squash-merges it. The commit is made through the
-# GitHub API, so it is signed. Needs Settings > Actions > General > "Allow
-# GitHub Actions to create and approve pull requests".
+# refresh opens one and squash-merges it (scripts/publish.py). The commit is
+# made through the GitHub API, so it is signed. Only GitHub's own actions are
+# allowed in this repo: any other "uses:" stops the whole run at startup.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
 permissions:
   contents: write
   pull-requests: write
@@ -40,25 +42,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build.py
 
-      - name: Open the refresh as a pull request
-        id: pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-        with:
-          token: ${{ github.token }}
-          sign-commits: true
-          add-paths: |
-            assets
-            data
-            README.md
-          branch: automation/profile-refresh
-          delete-branch: true
-          commit-message: "chore: refresh profile stats and inventory"
-          title: "chore: refresh profile stats and inventory"
-          body: "The daily profile refresh. Merged by the workflow that opened it."
-
-      - name: Merge it
-        if: steps.pr.outputs.pull-request-number && steps.pr.outputs.pull-request-operation != 'closed'
+      - name: Publish it through a pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ steps.pr.outputs.pull-request-number }}
-        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+        run: python scripts/publish.py
