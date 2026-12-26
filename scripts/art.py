@@ -471,6 +471,8 @@ SITES = [
          "Aiana", "A memory for Claude Code, so each session builds on the last.", "9 tools", "memory"),
     Site("cloudflare", "ry-ops/cloudflare-mcp-server", "https://ry-ops.github.io/cloudflare-mcp-server/", "MCP · Cloudflare",
          "cloudflare-mcp-server", "The whole Cloudflare API from a conversation, with deletes off.", "73 tools", "cloud"),
+    Site("eagle-scout", "ry-ops/eagle-scout", "https://ry-ops.github.io/eagle-scout/", "MCP · Docker Scout",
+         "eagle-scout", "Ask Claude what's vulnerable inside your container images.", "14 tools", "layers"),
     Site("starlink", "ry-ops/starlink-enterprise-mcp-server", "https://ry-ops.github.io/starlink-enterprise-mcp-server/", "MCP · Starlink",
          "starlink-enterprise-mcp", "Your whole Starlink fleet, one question away. It only reads.", "12 tools", "dish"),
     Site("ddns", "ry-ops/unifi-cloudflare-ddns", "https://ry-ops.github.io/unifi-cloudflare-ddns/", "Worker · UniFi",
@@ -739,7 +741,7 @@ FLEET = [  # label, tools (as each project's own site counts them; blank when it
     ("cairn", "7", "Cairn notebooks: plain markdown on your Mac"),
     ("starlink", "12", "Starlink Enterprise · terminal fleet"),
     ("cloudflare", "73", "Cloudflare · DNS, Workers, zones"),
-    ("eagle-scout", "", "Docker Scout · CVE and SBOM scanning"),
+    ("eagle-scout", "14", "Docker Scout · CVE and SBOM scanning"),
     ("aiana", "9", "Claude Code · conversation memory"),
     ("secops", "", "Wazuh, Sandfly, Checkmk alerts · reviewable Ansible fixes"),
 ]
