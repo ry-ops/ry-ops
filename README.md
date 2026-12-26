@@ -28,7 +28,7 @@ Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let
 <a href="https://github.com/ry-ops/proxmox-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514" alt="Latest release"></a>
 </p>
 
-My biggest project, and it grows every week: 168 stars and 25 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
+My biggest project, and it grows every week: 180 stars and 26 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-002.svg"><img src="assets/light/h-002.svg" width="100%" alt="002 Why people pick these tools"></picture>
 
@@ -88,8 +88,8 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 
 | Repo | What it is | ★ |
 |---|---|--:|
-| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 168 |
-| [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for the full UniFi Network API, cloud-only through unifi.ui.com | 18 |
+| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 180 |
+| [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for UniFi: every Network, Site Manager, Protect, InnerSpace and Mobility API call as a tool, generated from UniFi's official specs and checked weekly for new versions. Through api.ui.com with one key. Read-only by default. uvx unifi-cloud-mcp or a Claude Code plugin. | 19 |
 | [fortigate-mcp-server](https://github.com/ry-ops/fortigate-mcp-server) | MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code. | 8 |
 | [k3s-mcp-server](https://github.com/ry-ops/k3s-mcp-server) | MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC | 6 |
 | [starlink-enterprise-mcp-server](https://github.com/ry-ops/starlink-enterprise-mcp-server) | MCP server for managing Starlink terminal fleet through the Starlink Enterprise API | 3 |
@@ -111,8 +111,10 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [m0n0](https://github.com/ry-ops/m0n0) | Strictly monochrome, flat theme for Kubuntu and KDE Plasma 6: GRUB, Plymouth, SDDM, Plasma, Kvantum, icons, cursors, wallpapers, plus an Ubuntu Server MOTD and bash prompt. Ink and paper, 1px lines. | 1 |
 | [rawk-on](https://github.com/ry-ops/rawk-on) | Add songs from The Current's on-air playlist to a daily TIDAL or Spotify playlist — a Chrome (MV3) extension. | 1 |
 | [sigil](https://github.com/ry-ops/sigil) | A no-frills QR code generator that never keeps your link. Add your logo, pick a style, download PNG or SVG. | 1 |
+| [signet](https://github.com/ry-ops/signet) | Free SPF, DKIM and DMARC checker that runs in your browser. Also checks MX, MTA-STS, TLS-RPT and BIMI, scores your domain out of 100, and gives the exact DNS records to fix each gap. No sign-up, nothing stored. | 1 |
 | [twinports-dev-tracker](https://github.com/ry-ops/twinports-dev-tracker) | Development activity in Duluth, MN and Superior, WI from public meeting agendas | 1 |
 | [ux-glass](https://github.com/ry-ops/ux-glass) | Control your iPhone from your Linux PC: AirPlay mirror + Bluetooth HID input in one app | 1 |
+| [awesome-mcp-servers](https://github.com/ry-ops/awesome-mcp-servers) | A collection of MCP servers. <sub>(fork)</sub> | 0 |
 
 **Hardware · m5stack-lab**
 
