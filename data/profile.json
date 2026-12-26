@@ -152,7 +152,7 @@
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
    "stars": 180,
-   "forks": 26,
+   "forks": 27,
    "lang": "Python",
    "fork": false
   },
