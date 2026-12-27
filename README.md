@@ -28,7 +28,7 @@ Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let
 <a href="https://github.com/ry-ops/proxmox-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514" alt="Latest release"></a>
 </p>
 
-My biggest project, and it grows every week: 180 stars and 27 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
+My biggest project, and it grows every week: 185 stars and 28 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-002.svg"><img src="assets/light/h-002.svg" width="100%" alt="002 Why people pick these tools"></picture>
 
@@ -92,7 +92,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 
 | Repo | What it is | ★ |
 |---|---|--:|
-| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 180 |
+| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 185 |
 | [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for UniFi: every Network, Site Manager, Protect, InnerSpace and Mobility API call as a tool, generated from UniFi's official specs and checked weekly for new versions. Through api.ui.com with one key. Read-only by default. uvx unifi-cloud-mcp or a Claude Code plugin. | 19 |
 | [fortigate-mcp-server](https://github.com/ry-ops/fortigate-mcp-server) | MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code. | 8 |
 | [k3s-mcp-server](https://github.com/ry-ops/k3s-mcp-server) | MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC | 6 |

@@ -1,6 +1,6 @@
 {
  "since": 2021,
- "version": "v3.1.2",
+ "version": "v3.1.3",
  "repos": [
   {
    "owner": "ry-ops",
@@ -98,7 +98,7 @@
    "desc": "MCP server for Docker Scout - container security scanning",
    "stars": 1,
    "forks": 0,
-   "lang": "Go",
+   "lang": "Python",
    "fork": false
   },
   {
@@ -151,8 +151,8 @@
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 180,
-   "forks": 27,
+   "stars": 185,
+   "forks": 28,
    "lang": "Python",
    "fork": false
   },
@@ -219,7 +219,7 @@
    "desc": "Cloudflare Worker enabling UniFi devices to dynamically update DNS A/AAAA records",
    "stars": 2,
    "forks": 0,
-   "lang": "TypeScript",
+   "lang": "Python",
    "fork": false
   },
   {
@@ -382,5 +382,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 26, 2026"
+ "updated": "Dec 27, 2026"
 }
