@@ -28,7 +28,7 @@ Hi, I'm Ryan, and ry-ops is the name I make things under. I build tools that let
 <a href="https://github.com/ry-ops/proxmox-mcp-server/releases/latest"><img src="https://img.shields.io/github/v/release/ry-ops/proxmox-mcp-server?style=flat-square&color=d9442a&labelColor=161514" alt="Latest release"></a>
 </p>
 
-My biggest project, and it grows every week: 189 stars and 28 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
+My biggest project, and it grows every week: 194 stars and 28 forks so far. It lets Claude manage a Proxmox VE cluster with read-only modes, dry runs and protected guests, so you decide what it may touch. If it saves you time, a star helps other people find it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-002.svg"><img src="assets/light/h-002.svg" width="100%" alt="002 Why people pick these tools"></picture>
 
@@ -92,7 +92,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 
 | Repo | What it is | ★ |
 |---|---|--:|
-| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 189 |
+| [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 194 |
 | [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for UniFi: every Network, Site Manager, Protect, InnerSpace and Mobility API call as a tool, generated from UniFi's official specs and checked weekly for new versions. Through api.ui.com with one key. Read-only by default. uvx unifi-cloud-mcp or a Claude Code plugin. | 19 |
 | [fortigate-mcp-server](https://github.com/ry-ops/fortigate-mcp-server) | MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code. | 8 |
 | [k3s-mcp-server](https://github.com/ry-ops/k3s-mcp-server) | MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC | 6 |
@@ -120,6 +120,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [ux-glass](https://github.com/ry-ops/ux-glass) | Control your iPhone from your Linux PC: AirPlay mirror + Bluetooth HID input in one app | 1 |
 | [awesome-mcp-servers](https://github.com/ry-ops/awesome-mcp-servers) | A collection of MCP servers. <sub>(fork)</sub> | 0 |
 | [cairn-mcp](https://github.com/ry-ops/cairn-mcp) | Free add-ons for Cairn, the Mac notebook app: an MCP server so Claude can search and add to your notes, and a skill that draws covers | 0 |
+| [wisc-on](https://github.com/ry-ops/wisc-on) | Save WPR Music (Wisconsin Public Radio) playlists to TIDAL or Spotify. A free Chrome extension that finds the recording that aired. | 0 |
 
 **Hardware · m5stack-lab**
 
@@ -129,7 +130,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | [m5stack-lab/sferic-sticks3](https://github.com/m5stack-lab/sferic-sticks3) | MIT-licensed ESP32-S3 hardware/radio multitool firmware for the M5Stack StickS3 — a lightning-detection network of RF sensor stations | 3 |
 | [m5stack-lab/tab5-mirror](https://github.com/m5stack-lab/tab5-mirror) | Browser display mirror + remote control for the M5Stack Tab5, forked from cardputer-adv-mirror | 3 |
 | [m5stack-lab/cardputer-adv](https://github.com/m5stack-lab/cardputer-adv) | Cardputer ADV firmware catalog: prebuilt third-party firmware binaries (Bruce, Marauder, Nemo, Meshtastic, etc.) + ADRs | 2 |
-| [m5stack-lab/cardputer-adv-dev](https://github.com/m5stack-lab/cardputer-adv-dev) | Cardputer ADV dev workspace — device tooling, hello-world firmware, hardware/firmware notes | 1 |
+| [m5stack-lab/cardputer-adv-dev](https://github.com/m5stack-lab/cardputer-adv-dev) | Cardputer ADV dev workspace — device tooling, hello-world firmware, hardware/firmware notes | 2 |
 | [m5stack-lab/doomagotchi](https://github.com/m5stack-lab/doomagotchi) | Self-playing DOOM on an M5Stack Tab5 that turns live 2.4 GHz RF into demons | 1 |
 | [m5stack-lab/Liner](https://github.com/m5stack-lab/Liner) | Now-playing display for Volumio on the M5Stack PaperColor e-paper board | 1 |
 | [m5stack-lab/stick-s3](https://github.com/m5stack-lab/stick-s3) | StickMirror — M5StickC S3 wireless screen-mirror firmware (PlatformIO) | 1 |
