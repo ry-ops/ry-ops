@@ -162,7 +162,7 @@
    "full": "ry-ops/proxmox-mcp-server",
    "url": "https://github.com/ry-ops/proxmox-mcp-server",
    "desc": "Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking.",
-   "stars": 189,
+   "stars": 194,
    "forks": 28,
    "lang": "Python",
    "fork": false
@@ -256,6 +256,17 @@
    "fork": false
   },
   {
+   "owner": "ry-ops",
+   "name": "wisc-on",
+   "full": "ry-ops/wisc-on",
+   "url": "https://github.com/ry-ops/wisc-on",
+   "desc": "Save WPR Music (Wisconsin Public Radio) playlists to TIDAL or Spotify. A free Chrome extension that finds the recording that aired.",
+   "stars": 0,
+   "forks": 0,
+   "lang": "TypeScript",
+   "fork": false
+  },
+  {
    "owner": "m5stack-lab",
    "name": "cardputer-adv-mirror",
    "full": "m5stack-lab/cardputer-adv-mirror",
@@ -316,7 +327,7 @@
    "full": "m5stack-lab/cardputer-adv-dev",
    "url": "https://github.com/m5stack-lab/cardputer-adv-dev",
    "desc": "Cardputer ADV dev workspace — device tooling, hello-world firmware, hardware/firmware notes",
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "lang": "Python",
    "fork": false
@@ -393,5 +404,5 @@
    "Nov 14, 2026"
   ]
  ],
- "updated": "Dec 29, 2026"
+ "updated": "Dec 30, 2026"
 }
