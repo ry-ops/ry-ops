@@ -93,7 +93,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | Repo | What it is | ★ |
 |---|---|--:|
 | [proxmox-mcp-server](https://github.com/ry-ops/proxmox-mcp-server) | Open-source MCP server that lets Claude and other AI assistants manage Proxmox VE: 372 tools, plus 89 for Datacenter Manager. Read-only mode, dry runs, protected guests, audit log, TLS checked by default. Deploy Ubuntu, Kali and PDM VMs by asking. | 196 |
-| [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for UniFi: every Network, Site Manager, Protect, InnerSpace and Mobility API call as a tool, generated from UniFi's official specs and checked weekly for new versions. Through api.ui.com with one key. Read-only by default. uvx unifi-cloud-mcp or a Claude Code plugin. | 19 |
+| [unifi-mcp-server](https://github.com/ry-ops/unifi-mcp-server) | MCP server for UniFi: every Network, Site Manager, Protect, InnerSpace and Mobility API call as a tool, generated from UniFi's official specs and checked weekly for new versions. Through api.ui.com with one key. Read-only by default. uvx unifi-cloud-mcp or a Claude Code plugin. | 20 |
 | [fortigate-mcp-server](https://github.com/ry-ops/fortigate-mcp-server) | MCP server for Fortinet FortiGate firewalls: 180 AI tools for the FortiOS 7.6 REST API. Security audits, policies, NAT, VPN, logs. Works with Claude, Cursor and VS Code. | 8 |
 | [k3s-mcp-server](https://github.com/ry-ops/k3s-mcp-server) | MCP server for K3s: tools for workloads, troubleshooting, rollouts and server-side apply, scoped by your kubeconfig's RBAC | 6 |
 | [starlink-enterprise-mcp-server](https://github.com/ry-ops/starlink-enterprise-mcp-server) | MCP server for managing Starlink terminal fleet through the Starlink Enterprise API | 4 |
@@ -127,7 +127,7 @@ More at **[ry-ops.dev](https://ry-ops.dev)**.
 | Repo | What it is | ★ |
 |---|---|--:|
 | [m5stack-lab/cardputer-adv-mirror](https://github.com/m5stack-lab/cardputer-adv-mirror) | Mirror an M5Stack Cardputer ADV display in a web browser over WiFi (ESP32-S3, GRAM readback via SPI, WebSocket streaming) | 4 |
-| [m5stack-lab/sferic-sticks3](https://github.com/m5stack-lab/sferic-sticks3) | MIT-licensed ESP32-S3 hardware/radio multitool firmware for the M5Stack StickS3 — a lightning-detection network of RF sensor stations | 3 |
+| [m5stack-lab/sferic-sticks3](https://github.com/m5stack-lab/sferic-sticks3) | MIT-licensed ESP32-S3 hardware/radio multitool firmware for the M5Stack StickS3 — a lightning-detection network of RF sensor stations | 4 |
 | [m5stack-lab/tab5-mirror](https://github.com/m5stack-lab/tab5-mirror) | Browser display mirror + remote control for the M5Stack Tab5, forked from cardputer-adv-mirror | 3 |
 | [m5stack-lab/cardputer-adv](https://github.com/m5stack-lab/cardputer-adv) | Cardputer ADV firmware catalog: prebuilt third-party firmware binaries (Bruce, Marauder, Nemo, Meshtastic, etc.) + ADRs | 2 |
 | [m5stack-lab/cardputer-adv-dev](https://github.com/m5stack-lab/cardputer-adv-dev) | Cardputer ADV dev workspace — device tooling, hello-world firmware, hardware/firmware notes | 2 |
